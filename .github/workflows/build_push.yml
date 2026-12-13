@@ -167,7 +167,7 @@ jobs:
 
       - name: Sign APK
         uses: null2264/actions/android-signer@363cb9cf3d66bd9c72ed6860142c6b2c121d7e94
-        if: env.VERSION_TAG != '' && steps.version_stage.outputs.STAGE != 'nightly'
+        if: env.VERSION_TAG != ''
         with:
           releaseDir: app/build/outputs/apk/standard/${{ steps.version_stage.outputs.STAGE }}
           signingKeyBase64: ${{ secrets.SIGNING_KEY }}
@@ -184,9 +184,7 @@ jobs:
 
           dir="app/build/outputs/apk/standard/${{ steps.version_stage.outputs.STAGE }}"
 
-          # Nightly APKs are signed by Gradle, release and beta APKs by the signer step
           suffix="-signed"
-          [ "${{ steps.version_stage.outputs.STAGE }}" = "nightly" ] && suffix=""
 
           mv $dir/app-standard-universal-*${suffix}.apk yokai-${{ env.VERSION_TAG }}.apk
           sha=`sha256sum yokai-${{ env.VERSION_TAG }}.apk | awk '{ print $1 }'`

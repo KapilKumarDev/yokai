@@ -59,7 +59,7 @@ class SearchController(
             val sourceManager: SourceManager by injectLazy()
             val source = sourceManager.get(manga.source) ?: return
             migrationListController?.useMangaForMigration(manga, source)
-            router.popCurrentController()
+            router.popToTag(MigrationListController.TAG)
             return
         }
     }

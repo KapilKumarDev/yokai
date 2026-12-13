@@ -44,6 +44,7 @@ import eu.kanade.tachiyomi.ui.main.FloatingSearchInterface
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.main.SearchActivity
 import eu.kanade.tachiyomi.ui.manga.MangaDetailsController
+import eu.kanade.tachiyomi.ui.migration.SearchController as MigrationSearchController
 import eu.kanade.tachiyomi.ui.source.BrowseController
 import eu.kanade.tachiyomi.ui.source.globalsearch.GlobalSearchController
 import eu.kanade.tachiyomi.ui.webview.WebViewActivity
@@ -870,6 +871,12 @@ open class BrowseSourceController(bundle: Bundle) :
     override fun onItemClick(view: View?, position: Int): Boolean {
         val item = adapter?.getItem(position) as? BrowseSourceItem ?: return false
         item.subscribe()
+        // Deep search opened from migration search: pick this manga for migration
+        val migrationSearch = router.backstack.getOrNull(router.backstackSize - 2)?.controller as? MigrationSearchController
+        if (migrationSearch != null) {
+            migrationSearch.onMangaClick(item.manga)
+            return false
+        }
         router.pushController(MangaDetailsController(item.manga, true).withFadeTransaction())
         lastPosition = position
         return false
