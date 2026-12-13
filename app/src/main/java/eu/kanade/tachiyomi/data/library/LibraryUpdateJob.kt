@@ -260,53 +260,50 @@ class LibraryUpdateJob(private val context: Context, workerParams: WorkerParamet
     private suspend fun updateDetails(mangaToUpdate: List<LibraryManga>) = coroutineScope {
         // Initialize the variables holding the progress of the updates.
         val count = AtomicInteger(0)
-        val asyncList = mangaToUpdate.groupBy { it.manga.source }.values.map { list ->
+        mangaToUpdate.map { manga ->
             async {
                 requestSemaphore.withPermit {
-                    list.forEach { manga ->
-                        ensureActive()
-                        val source = sourceManager.get(manga.manga.source) as? CatalogueSource ?: return@async
-                        notifier.showProgressNotification(
-                            manga.manga,
-                            count.andIncrement,
-                            mangaToUpdate.size,
-                        )
-                        ensureActive()
-                        val networkManga = try {
-                            source.getMangaUpdate(
-                                manga = manga.manga.copy(),
-                                chapters = emptyList(),
-                                fetchDetails = true,
-                                fetchChapters = false,
-                            ).manga
-                        } catch (e: java.lang.Exception) {
-                            Logger.e(e)
-                            null
-                        }
-                        if (networkManga != null) {
-                            manga.manga.prepareCoverUpdate(coverCache, networkManga, false)
-                            val thumbnailUrl = manga.manga.thumbnail_url
-                            manga.manga.copyFrom(networkManga)
-                            manga.manga.initialized = true
-                            val request: ImageRequest =
-                                if (thumbnailUrl != manga.manga.thumbnail_url) {
-                                    // load new covers in background
-                                    ImageRequest.Builder(context).data(manga.manga.cover())
-                                        .memoryCachePolicy(CachePolicy.DISABLED).build()
-                                } else {
-                                    ImageRequest.Builder(context).data(manga.manga.cover())
-                                        .memoryCachePolicy(CachePolicy.DISABLED)
-                                        .diskCachePolicy(CachePolicy.WRITE_ONLY)
-                                        .build()
-                                }
-                            context.imageLoader.execute(request)
-                            updateManga.await(manga.manga.toMangaUpdate())
-                        }
+                    ensureActive()
+                    val source = sourceManager.get(manga.manga.source) as? CatalogueSource ?: return@async
+                    notifier.showProgressNotification(
+                        manga.manga,
+                        count.andIncrement,
+                        mangaToUpdate.size,
+                    )
+                    ensureActive()
+                    val networkManga = try {
+                        source.getMangaUpdate(
+                            manga = manga.manga.copy(),
+                            chapters = emptyList(),
+                            fetchDetails = true,
+                            fetchChapters = false,
+                        ).manga
+                    } catch (e: java.lang.Exception) {
+                        Logger.e(e)
+                        null
+                    }
+                    if (networkManga != null) {
+                        manga.manga.prepareCoverUpdate(coverCache, networkManga, false)
+                        val thumbnailUrl = manga.manga.thumbnail_url
+                        manga.manga.copyFrom(networkManga)
+                        manga.manga.initialized = true
+                        val request: ImageRequest =
+                            if (thumbnailUrl != manga.manga.thumbnail_url) {
+                                // load new covers in background
+                                ImageRequest.Builder(context).data(manga.manga.cover())
+                                    .memoryCachePolicy(CachePolicy.DISABLED).build()
+                            } else {
+                                ImageRequest.Builder(context).data(manga.manga.cover())
+                                    .memoryCachePolicy(CachePolicy.DISABLED)
+                                    .diskCachePolicy(CachePolicy.WRITE_ONLY)
+                                    .build()
+                            }
+                        context.imageLoader.execute(request)
+                        updateManga.await(manga.manga.toMangaUpdate())
                     }
                 }
             }
-        }
-        asyncList.awaitAll()
+        }.awaitAll()
         notifier.cancelProgressNotification()
     }
 

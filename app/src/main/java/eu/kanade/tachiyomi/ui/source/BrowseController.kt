@@ -23,6 +23,7 @@ import com.bluelinelabs.conductor.ControllerChangeHandler
 import com.bluelinelabs.conductor.ControllerChangeType
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.snackbar.Snackbar
+import dev.icerock.moko.resources.StringResource
 import eu.davidea.flexibleadapter.FlexibleAdapter
 import eu.davidea.flexibleadapter.items.IFlexible
 import eu.kanade.tachiyomi.R
@@ -590,20 +591,47 @@ class BrowseController :
         return false
     }
 
-    fun hideCatalogue(position: Int) {
-        val source = (adapter?.getItem(position) as? SourceItem)?.source ?: return
+    /**
+     * Called when a source item is swiped: clears the last used entry, or hides any other source.
+     */
+    fun onSourceSwiped(position: Int) {
+        val item = adapter?.getItem(position) as? SourceItem ?: return
+        if (item.header?.code == SourcePresenter.LAST_USED_KEY) {
+            removeLastUsed(item.source)
+        } else {
+            hideCatalogue(item.source)
+        }
+    }
+
+    private fun hideCatalogue(source: Source) {
         val current = preferences.hiddenSources().get()
         preferences.hiddenSources().set(current + source.id.toString())
 
         presenter.updateSources()
 
-        snackbar = view?.snack(MR.strings.source_hidden, Snackbar.LENGTH_INDEFINITE) {
+        showUndoSnackbar(MR.strings.source_hidden) {
+            val newCurrent = preferences.hiddenSources().get()
+            preferences.hiddenSources().set(newCurrent - source.id.toString())
+            presenter.updateSources()
+        }
+    }
+
+    private fun removeLastUsed(source: Source) {
+        val previousLastUsed = preferences.lastUsedCatalogueSource().get()
+        val previousHistory = preferences.lastUsedSources().get()
+        preferences.lastUsedCatalogueSource().delete()
+        preferences.lastUsedSources().set(previousHistory.filterNot { it.startsWith("${source.id}:") }.toSet())
+
+        showUndoSnackbar(MR.strings.last_used_removed) {
+            preferences.lastUsedCatalogueSource().set(previousLastUsed)
+            preferences.lastUsedSources().set(previousHistory)
+        }
+    }
+
+    private fun showUndoSnackbar(message: StringResource, onUndo: () -> Unit) {
+        snackbar = view?.snack(message, Snackbar.LENGTH_INDEFINITE) {
             anchorView = binding.bottomSheet.root
-            setAction(MR.strings.undo) {
-                val newCurrent = preferences.hiddenSources().get()
-                preferences.hiddenSources().set(newCurrent - source.id.toString())
-                presenter.updateSources()
-            }
+            setAction(MR.strings.undo) { onUndo() }
         }
         (activity as? MainActivity)?.setUndoSnackBar(snackbar)
     }

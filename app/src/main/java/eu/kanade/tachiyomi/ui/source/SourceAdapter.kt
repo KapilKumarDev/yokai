@@ -26,7 +26,7 @@ class SourceAdapter(val controller: BrowseController) :
 
     override fun onItemSwiped(position: Int, direction: Int) {
         super.onItemSwiped(position, direction)
-        controller.hideCatalogue(position)
+        controller.onSourceSwiped(position)
     }
 
     interface SourceListener {

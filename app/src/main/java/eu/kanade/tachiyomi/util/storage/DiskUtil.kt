@@ -139,8 +139,30 @@ object DiskUtil {
             }
         }
         // Even though vfat allows 255 UCS-2 chars, we might eventually write to
-        // ext4 through a FUSE layer, so use that limit minus 15 reserved characters.
-        return sb.toString().take(240)
+        // ext4 through a FUSE layer, which limits names to 255 UTF-8 bytes (not chars),
+        // so use that limit minus 15 reserved bytes.
+        return sb.toString().takeUtf8Bytes(MAX_FILENAME_BYTES)
+    }
+
+    /**
+     * Takes the longest prefix that fits in [maxBytes] UTF-8 bytes, never splitting a code point
+     * (emoji are surrogate pairs in UTF-16 and 4 bytes in UTF-8).
+     */
+    private fun String.takeUtf8Bytes(maxBytes: Int): String {
+        var bytes = 0
+        var end = 0
+        while (end < length) {
+            val codePoint = codePointAt(end)
+            bytes += when {
+                codePoint < 0x80 -> 1
+                codePoint < 0x800 -> 2
+                codePoint < 0x10000 -> 3
+                else -> 4
+            }
+            if (bytes > maxBytes) break
+            end += Character.charCount(codePoint)
+        }
+        return substring(0, end)
     }
 
     /**
@@ -155,6 +177,8 @@ object DiskUtil {
             else -> true
         }
     }
+
+    private const val MAX_FILENAME_BYTES = 240
 
     const val NOMEDIA_FILE = ".nomedia"
 }

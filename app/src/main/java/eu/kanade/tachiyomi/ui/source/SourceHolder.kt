@@ -41,6 +41,10 @@ class SourceHolder(view: View, val adapter: SourceAdapter) :
         val sourceName = if (showLanguage && (underPinnedSection || underLastUsedSection)) source.toString() else source.name
         binding.title.text = sourceName
 
+        val swipeLabel = itemView.context.getString(if (underLastUsedSection) MR.strings.remove else MR.strings.hide)
+        binding.closeLeft.text = swipeLabel
+        binding.closeRight.text = swipeLabel
+
         binding.sourcePin.apply {
             imageTintList = ColorStateList.valueOf(
                 context.getResourceColor(

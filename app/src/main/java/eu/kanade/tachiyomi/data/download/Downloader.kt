@@ -51,6 +51,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.supervisorScope
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import nl.adaptivity.xmlutil.serialization.XML
 import okhttp3.Response
 import uy.kohesive.injekt.Injekt
@@ -100,6 +102,7 @@ class Downloader(
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var downloaderJob: Job? = null
+    private val mangaDirLock = Mutex()
 
     /**
      * Whether the downloader is running.
@@ -199,9 +202,9 @@ class Downloader(
                         }
                         .groupBy { it.source }
                         .toList()
-                        // Concurrently download from 5 different sources
+                        // Concurrently download from 5 different sources, several chapters each
                         .take(5)
-                        .map { (_, downloads) -> downloads.first() }
+                        .flatMap { (_, downloads) -> downloads.take(PARALLEL_DOWNLOADS_PER_SOURCE) }
                     emit(activeDownloads)
 
                     if (activeDownloads.isEmpty()) break
@@ -322,7 +325,8 @@ class Downloader(
      * @param download the chapter to be downloaded.
      */
     private suspend fun downloadChapter(download: Download) {
-        val mangaDir = provider.getMangaDir(download.manga, download.source)
+        // Chapters of one manga now download in parallel, don't let them race to create the same dir
+        val mangaDir = mangaDirLock.withLock { provider.getMangaDir(download.manga, download.source) }
 
         val availSpace = DiskUtil.getAvailableStorageSpace(mangaDir)
         val chapName = download.chapter.preferredChapterName(context, download.manga, preferences)
@@ -740,6 +744,7 @@ class Downloader(
     companion object {
         const val TMP_DIR_SUFFIX = "_tmp"
         const val CHAPTERS_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 15
+        private const val PARALLEL_DOWNLOADS_PER_SOURCE = 3
         private const val DOWNLOADS_QUEUED_WARNING_THRESHOLD = 30
 
         // Arbitrary minimum required space to start a download: 200 MB
