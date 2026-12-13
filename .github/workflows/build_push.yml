@@ -32,6 +32,8 @@ jobs:
   build:
     name: Build app
     runs-on: ubuntu-latest
+    env:
+      BUILD_TOOLS_VERSION: 35.0.0
 
     steps:
       - name: Clone repo
@@ -42,7 +44,7 @@ jobs:
       - name: Setup Android SDK
         run: |
           NDK_VERSION=$(grep -oP 'NDK = "\K[^"]+' buildSrc/src/main/kotlin/AndroidConfig.kt)
-          ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "build-tools;35.0.0" "ndk;${NDK_VERSION}"
+          ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "build-tools;${BUILD_TOOLS_VERSION}" "ndk;${NDK_VERSION}"
 
       - name: Setup Gradle
         uses: null2264/actions/gradle-java-setup@240857a3fa6e2667311da86417c637d4f59e8d75
@@ -170,6 +172,7 @@ jobs:
           keyAlias: ${{ secrets.ALIAS }}
           keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
           keyPassword: ${{ secrets.KEY_PASSWORD }}
+          buildToolsVersion: ${{ env.BUILD_TOOLS_VERSION }}
           summarise: true
 
       - name: Clean up build artifacts
