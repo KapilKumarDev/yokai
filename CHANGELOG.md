@@ -10,7 +10,13 @@ The format is simplified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 
+### Changes
+- Kitsu reading dates are now sent and read as UTC, existing Kitsu dates may shift once after the next sync
+- Remove the "Backup file schema" debug screen, the schema is now defined in `rust/yokai-backup`
+- Backups larger than 256 MiB once decompressed are rejected
+
 ### Other
+- Move chapter number recognition, backup encoding/decoding and tracker status/score/progress logic to a Rust library (`rust/`), bound to Kotlin with UniFFI (new `:core:rust` module, requires `cargo-ndk` to build)
 - Turn `scanlators_view` to its own table (`excluded_scanlators`), should improve the app's performance quite a bit.
 
 ## [1.10.2]
