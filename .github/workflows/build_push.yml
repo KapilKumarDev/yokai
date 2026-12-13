@@ -41,7 +41,8 @@ jobs:
 
       - name: Setup Android SDK
         run: |
-          ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "build-tools;35.0.0"
+          NDK_VERSION=$(grep -oP 'NDK = "\K[^"]+' buildSrc/src/main/kotlin/AndroidConfig.kt)
+          ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "build-tools;35.0.0" "ndk;${NDK_VERSION}"
 
       - name: Setup Gradle
         uses: null2264/actions/gradle-java-setup@240857a3fa6e2667311da86417c637d4f59e8d75

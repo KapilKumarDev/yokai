@@ -29,11 +29,9 @@ val Project.generatedBuildDir: File get() = project.layout.buildDirectory.asFile
 internal fun Project.configureAndroid(commonExtension: CommonExtension<*, *, *, *, *, *>) {
     commonExtension.apply {
         compileSdk = AndroidConfig.COMPILE_SDK
+        ndkVersion = AndroidConfig.NDK
         defaultConfig {
             minSdk = AndroidConfig.MIN_SDK
-            ndk {
-                version = AndroidConfig.NDK
-            }
         }
         compileOptions {
             sourceCompatibility = AndroidConfig.JavaVersion
