@@ -1131,7 +1131,6 @@ open class LibraryController(
             return
         }
         view ?: return
-        destroyActionModeIfNeeded()
         if (mangaMap.isNotEmpty()) {
             if (!binding.progress.isVisible) {
                 (activity as? MainActivity)?.showNotificationPermissionPrompt()
@@ -1157,6 +1156,7 @@ open class LibraryController(
             )
         }
         adapter.setItems(mangaMap)
+        restoreSelection()
         if (binding.libraryGridRecycler.recycler.translationX != 0f) {
             val time = binding.root.resources.getInteger(
                 AR.integer.config_shortAnimTime,
@@ -1511,6 +1511,30 @@ open class LibraryController(
             }
         }
         updateHeaders(currentMode != adapter.mode)
+    }
+
+    /**
+     * Re-applies the current selection after the adapter items were rebuilt, so background library
+     * updates (download cache, database changes) do not drop it. Selected manga that are no longer
+     * displayed are dropped, and the action mode ends when nothing is left.
+     */
+    private fun restoreSelection() {
+        if (selectedMangas.isEmpty()) return
+        val stillShown = adapter.currentItems
+            .filterIsInstance<LibraryMangaItem>()
+            .map { it.manga.manga }
+            .filter { it in selectedMangas }
+        selectedMangas.clear()
+        selectedMangas.addAll(stillShown)
+        if (selectedMangas.isEmpty()) {
+            destroyActionModeIfNeeded()
+            return
+        }
+        adapter.mode = SelectableAdapter.Mode.MULTI
+        adapter.isLongPressDragEnabled = false
+        selectedMangas.forEach { manga -> adapter.allIndexOf(manga).forEach { adapter.addSelection(it) } }
+        updateHeaders(true)
+        invalidateActionMode()
     }
 
     private fun updateHeaders(changedMode: Boolean = false) {

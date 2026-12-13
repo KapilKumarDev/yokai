@@ -29,10 +29,8 @@ class LibraryCategoryGestureDetector(private val controller: LibraryController?)
             controller.activityBinding?.appBar,
             controller.visibleHeaderHolder()?.itemView,
         ).none {
-            it ?: return false
             val viewRect = Rect()
-            it.getGlobalVisibleRect(viewRect)
-            viewRect.contains(e.x.toInt(), e.y.toInt())
+            it?.getGlobalVisibleRect(viewRect) == true && viewRect.contains(e.x.toInt(), e.y.toInt())
         }
         cancelled = !startingOnLibraryView
         return startingOnLibraryView
