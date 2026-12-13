@@ -20,6 +20,8 @@ import okhttp3.CacheControl
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import uniffi.yokai_track.Tracker
+import uniffi.yokai_track.toApiStatus
 import uy.kohesive.injekt.injectLazy
 
 class BangumiApi(
@@ -36,7 +38,7 @@ class BangumiApi(
         return withIOContext {
             val body = FormBody.Builder()
                 .add("rating", track.score.toInt().toString())
-                .add("status", track.toApiStatus())
+                .add("status", toApiStatus(Tracker.BANGUMI, track.status))
                 .build()
             authClient.newCall(POST("$API_URL/collection/${track.media_id}/update", body = body))
                 .awaitSuccess()
@@ -49,7 +51,7 @@ class BangumiApi(
             // read status update
             val sbody = FormBody.Builder()
                 .add("rating", track.score.toInt().toString())
-                .add("status", track.toApiStatus())
+                .add("status", toApiStatus(Tracker.BANGUMI, track.status))
                 .build()
             authClient.newCall(POST("$API_URL/collection/${track.media_id}/update", body = sbody))
                 .awaitSuccess()

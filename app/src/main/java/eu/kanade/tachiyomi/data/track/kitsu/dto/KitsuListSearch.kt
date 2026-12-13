@@ -3,9 +3,11 @@ package eu.kanade.tachiyomi.data.track.kitsu.dto
 import eu.kanade.tachiyomi.data.track.TrackManager
 import eu.kanade.tachiyomi.data.track.kitsu.Kitsu
 import eu.kanade.tachiyomi.data.track.kitsu.KitsuApi
-import eu.kanade.tachiyomi.data.track.kitsu.KitsuDateHelper
 import eu.kanade.tachiyomi.data.track.model.TrackSearch
 import kotlinx.serialization.Serializable
+import uniffi.yokai_track.Tracker
+import uniffi.yokai_track.fromApiStatus
+import uniffi.yokai_track.kitsuDateToMillis
 
 @Serializable
 data class KitsuListSearchResult(
@@ -30,16 +32,9 @@ data class KitsuListSearchResult(
             publishing_status = manga.status
             publishing_type = manga.mangaType ?: ""
             start_date = userDataAttrs.startedAt ?: ""
-            started_reading_date = KitsuDateHelper.parse(userDataAttrs.startedAt)
-            finished_reading_date = KitsuDateHelper.parse(userDataAttrs.finishedAt)
-            status = when (userDataAttrs.status) {
-                "current" -> Kitsu.READING
-                "completed" -> Kitsu.COMPLETED
-                "on_hold" -> Kitsu.ON_HOLD
-                "dropped" -> Kitsu.DROPPED
-                "planned" -> Kitsu.PLAN_TO_READ
-                else -> throw Exception("Unknown status")
-            }
+            started_reading_date = kitsuDateToMillis(userDataAttrs.startedAt)
+            finished_reading_date = kitsuDateToMillis(userDataAttrs.finishedAt)
+            status = fromApiStatus(Tracker.KITSU, userDataAttrs.status)
             score = (userDataAttrs.ratingTwenty?.let { it / 2.0 } ?: 0.0).toFloat()
             last_chapter_read = userDataAttrs.progress.toFloat()
         }

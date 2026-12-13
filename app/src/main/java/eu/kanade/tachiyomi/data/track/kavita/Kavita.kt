@@ -14,13 +14,14 @@ import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.SourceManager
 import eu.kanade.tachiyomi.source.sourcePreferences
 import java.security.MessageDigest
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
+import uniffi.yokai_track.Tracker
 import uy.kohesive.injekt.injectLazy
 import yokai.i18n.MR
 import yokai.util.lang.getString
 
 class Kavita(private val context: Context, id: Long) : TrackService(id), EnhancedTrackService {
+
+    override val tracker = Tracker.KAVITA
 
     companion object {
         const val UNREAD = 1
@@ -43,10 +44,6 @@ class Kavita(private val context: Context, id: Long) : TrackService(id), Enhance
 
     override fun getLogoColor() = Color.argb(0, 85, 199, 148)
 
-    override fun getStatusList() = listOf(UNREAD, READING, COMPLETED)
-
-    override fun isCompletedStatus(index: Int): Boolean = getStatusList()[index] == COMPLETED
-
     override fun getStatus(status: Int): String = with(context) {
         when (status) {
             UNREAD -> getString(MR.strings.unread)
@@ -64,14 +61,6 @@ class Kavita(private val context: Context, id: Long) : TrackService(id), Enhance
             else -> ""
         }
     }
-
-    override fun completedStatus(): Int = COMPLETED
-    override fun readingStatus() = READING
-    override fun planningStatus() = UNREAD
-
-    override fun getScoreList(): ImmutableList<String> = persistentListOf()
-
-    override fun displayScore(track: Track): String = ""
 
     override suspend fun add(track: Track): Track {
         track.status = READING

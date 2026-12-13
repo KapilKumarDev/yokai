@@ -38,7 +38,7 @@ import yokai.core.metadata.COMIC_INFO_FILE
 import yokai.core.metadata.ComicInfo
 import yokai.core.metadata.copyFromComicInfo
 import yokai.core.metadata.toComicInfo
-import yokai.domain.chapter.services.ChapterRecognition
+import uniffi.yokai_domain.parseChapterNumber
 import yokai.domain.source.SourcePreferences
 import yokai.domain.storage.StorageManager
 import yokai.i18n.MR
@@ -127,7 +127,7 @@ class LocalSource(private val context: Context) : CatalogueSource, UnmeteredSour
             comicInfo.title?.let { chapter.name = it.value }
             chapter.chapter_number =
                 comicInfo.number?.value?.toFloatOrNull()
-                    ?: ChapterRecognition.parseChapterNumber(chapter.name, manga.title, chapter.chapter_number)
+                    ?: parseChapterNumber(chapter.name, manga.title, chapter.chapter_number)
             comicInfo.translator?.let { chapter.scanlator = it.value }
         }
 
@@ -371,7 +371,7 @@ class LocalSource(private val context: Context) : CatalogueSource, UnmeteredSour
                     val success = updateMetadata(this, manga, chapterFile)
                     if (!success) {
                         chapter_number =
-                            ChapterRecognition.parseChapterNumber(this.name, manga.title, this.chapter_number)
+                            parseChapterNumber(this.name, manga.title, this.chapter_number)
                     }
                 }
             }

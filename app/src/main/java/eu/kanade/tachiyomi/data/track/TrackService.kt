@@ -8,7 +8,23 @@ import eu.kanade.tachiyomi.data.database.models.isOneShotOrCompleted
 import eu.kanade.tachiyomi.data.track.model.TrackSearch
 import eu.kanade.tachiyomi.network.NetworkHelper
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import okhttp3.OkHttpClient
+import uniffi.yokai_track.ChapterState
+import uniffi.yokai_track.TrackState
+import uniffi.yokai_track.Tracker
+import uniffi.yokai_track.completedStatus as completedStatusOf
+import uniffi.yokai_track.displayScore as displayScoreOf
+import uniffi.yokai_track.indexToScore as indexToScoreOf
+import uniffi.yokai_track.isCompletedStatus as isCompletedStatusOf
+import uniffi.yokai_track.newTrackState
+import uniffi.yokai_track.nextStatus
+import uniffi.yokai_track.planningStatus as planningStatusOf
+import uniffi.yokai_track.readingStatus as readingStatusOf
+import uniffi.yokai_track.scoreList as scoreListOf
+import uniffi.yokai_track.statusList as statusListOf
+import uniffi.yokai_track.supportsReadingDates as supportsReadingDatesOf
+import uniffi.yokai_track.tenPointScore as tenPointScoreOf
 import uy.kohesive.injekt.injectLazy
 import yokai.domain.chapter.interactor.GetChapter
 import yokai.domain.history.interactor.GetHistory
@@ -29,8 +45,15 @@ abstract class TrackService(val id: Long) {
     // Name of the manga sync service to display
     abstract fun nameRes(): StringResource
 
+    abstract val tracker: Tracker
+
+    /**
+     * Value of the AniList score type preference. Only AniList scores depend on it.
+     */
+    protected open val scoreType: String? get() = null
+
     // Application and remote support for reading dates
-    open val supportsReadingDates: Boolean = false
+    val supportsReadingDates: Boolean get() = supportsReadingDatesOf(tracker)
 
     @DrawableRes
     abstract fun getLogo(): Int
@@ -39,29 +62,25 @@ abstract class TrackService(val id: Long) {
 
     abstract fun getLogoColor(): Int
 
-    abstract fun getStatusList(): List<Int>
+    fun getStatusList(): List<Int> = statusListOf(tracker)
 
-    abstract fun isCompletedStatus(index: Int): Boolean
+    fun isCompletedStatus(index: Int): Boolean = isCompletedStatusOf(tracker, index)
 
-    abstract fun completedStatus(): Int
-    abstract fun readingStatus(): Int
-    abstract fun planningStatus(): Int
+    fun completedStatus(): Int = completedStatusOf(tracker)
+    fun readingStatus(): Int = readingStatusOf(tracker)
+    fun planningStatus(): Int = planningStatusOf(tracker)
 
     abstract fun getStatus(status: Int): String
 
     abstract fun getGlobalStatus(status: Int): String
 
-    abstract fun getScoreList(): ImmutableList<String>
+    fun getScoreList(): ImmutableList<String> = scoreListOf(tracker, scoreType).toImmutableList()
 
-    open fun indexToScore(index: Int): Float {
-        return index.toFloat()
-    }
+    fun indexToScore(index: Int): Float = indexToScoreOf(tracker, index, scoreType)
 
-    open fun get10PointScore(score: Float): Float {
-        return score
-    }
+    fun get10PointScore(score: Float): Float = tenPointScoreOf(tracker, score)
 
-    abstract fun displayScore(track: Track): String
+    fun displayScore(track: Track): String = displayScoreOf(tracker, track.score, scoreType)
 
     abstract suspend fun add(track: Track): Track
 
@@ -77,22 +96,13 @@ abstract class TrackService(val id: Long) {
 
     open suspend fun removeFromService(track: Track): Boolean = false
 
-    open fun updateTrackStatus(
+    fun updateTrackStatus(
         track: Track,
         setToReadStatus: Boolean,
         setToComplete: Boolean = false,
         mustReadToComplete: Boolean = false,
     ) {
-        if (setToReadStatus && track.status == planningStatus() && track.last_chapter_read != 0f) {
-            track.status = readingStatus()
-        }
-        if (setToComplete &&
-            (!mustReadToComplete || track.status == readingStatus()) &&
-            track.total_chapters != 0L &&
-            track.last_chapter_read.toLong() == track.total_chapters
-        ) {
-            track.status = completedStatus()
-        }
+        track.status = nextStatus(tracker, track.toState(), setToReadStatus, setToComplete, mustReadToComplete)
     }
 
     @CallSuper
@@ -115,43 +125,25 @@ abstract class TrackService(val id: Long) {
 
 suspend fun TrackService.updateNewTrackInfo(track: Track) {
     val manga = getManga.awaitById(track.manga_id)
-    val allRead = manga?.isOneShotOrCompleted() == true &&
-        getChapter.awaitAll(track.manga_id, false).all { it.read }
-    if (supportsReadingDates) {
-        track.started_reading_date = getStartDate(track)
-        track.finished_reading_date = getCompletedDate(track, allRead)
-    }
-    track.last_chapter_read = getLastChapterRead(track).takeUnless {
-        it == 0f && allRead
-    } ?: 1f
-    if (track.last_chapter_read == 0f) {
-        track.status = planningStatus()
-    }
-    if (allRead) {
-        track.status = completedStatus()
-    }
-}
-
-suspend fun TrackService.getStartDate(track: Track): Long {
-    if (getChapter.awaitAll(track.manga_id, false).any { it.read }) {
-        val chapters = getHistory.awaitAllByMangaId(track.manga_id).filter { it.last_read > 0 }
-        val date = chapters.minOfOrNull { it.last_read } ?: return 0L
-        return if (date <= 0L) 0L else date
-    }
-    return 0L
-}
-
-suspend fun TrackService.getCompletedDate(track: Track, allRead: Boolean): Long {
-    if (allRead) {
-        val chapters = getHistory.awaitAllByMangaId(track.manga_id)
-        val date = chapters.maxOfOrNull { it.last_read } ?: return 0L
-        return if (date <= 0L) 0L else date
-    }
-    return 0L
-}
-
-suspend fun TrackService.getLastChapterRead(track: Track): Float {
     val chapters = getChapter.awaitAll(track.manga_id, false)
-    val lastChapterRead = chapters.filter { it.read }.minByOrNull { it.source_order }
-    return lastChapterRead?.takeIf { it.isRecognizedNumber }?.chapter_number ?: 0f
+    val history = if (supportsReadingDates) getHistory.awaitAllByMangaId(track.manga_id) else emptyList()
+    val state = newTrackState(
+        tracker,
+        track.toState(),
+        chapters.map { ChapterState(it.read, it.source_order, it.chapter_number) },
+        history.map { it.last_read },
+        manga?.isOneShotOrCompleted() == true,
+    )
+    track.status = state.status
+    track.last_chapter_read = state.lastChapterRead
+    track.started_reading_date = state.startedReadingDate
+    track.finished_reading_date = state.finishedReadingDate
 }
+
+private fun Track.toState() = TrackState(
+    status = status,
+    lastChapterRead = last_chapter_read,
+    totalChapters = total_chapters,
+    startedReadingDate = started_reading_date,
+    finishedReadingDate = finished_reading_date,
+)

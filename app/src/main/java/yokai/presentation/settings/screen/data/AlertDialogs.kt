@@ -17,7 +17,7 @@ import dev.icerock.moko.resources.compose.stringResource
 import eu.kanade.tachiyomi.data.backup.BackupFileValidator.Results
 import eu.kanade.tachiyomi.data.backup.create.BackupCreatorJob
 import eu.kanade.tachiyomi.data.backup.create.BackupOptions
-import eu.kanade.tachiyomi.data.backup.models.Backup
+import eu.kanade.tachiyomi.data.backup.BackupFilename
 import eu.kanade.tachiyomi.data.backup.restore.BackupRestoreJob
 import eu.kanade.tachiyomi.util.system.toast
 import yokai.domain.DialogHostState
@@ -94,7 +94,7 @@ suspend fun DialogHostState.awaitCreateBackup(
         confirmButton = {
             TextButton(onClick = {
                 val actualUri =
-                    UniFile.fromUri(context, uri)?.createFile(Backup.getBackupFilename())?.uri ?: return@TextButton
+                    UniFile.fromUri(context, uri)?.createFile(BackupFilename.create())?.uri ?: return@TextButton
                 context.toast(MR.strings.creating_backup)
                 BackupCreatorJob.startNow(context, actualUri, options)
                 cont.cancel()

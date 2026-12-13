@@ -18,7 +18,7 @@ import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.backup.BackupFileValidator
 import eu.kanade.tachiyomi.data.backup.create.BackupCreatorJob
 import eu.kanade.tachiyomi.data.backup.create.BackupOptions
-import eu.kanade.tachiyomi.data.backup.models.Backup
+import eu.kanade.tachiyomi.data.backup.BackupFilename
 import eu.kanade.tachiyomi.data.backup.restore.BackupRestoreJob
 import eu.kanade.tachiyomi.data.cache.ChapterCache
 import eu.kanade.tachiyomi.data.cache.CoverCache
@@ -275,7 +275,7 @@ class SettingsDataLegacyController : SettingsLegacyController() {
                 activity.tryTakePersistableUriPermission(uri, intentFlags)
                 uri
             } else {
-                UniFile.fromUri(activity, uri)?.createFile(Backup.getBackupFilename())?.uri
+                UniFile.fromUri(activity, uri)?.createFile(BackupFilename.create())?.uri
             } ?: return
         activity.toast(MR.strings.creating_backup)
         BackupCreatorJob.startNow(activity, actualUri, options)
@@ -300,7 +300,7 @@ class SettingsDataLegacyController : SettingsLegacyController() {
             val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
                 .addCategory(Intent.CATEGORY_OPENABLE)
                 .setType("application/*")
-                .putExtra(Intent.EXTRA_TITLE, Backup.getBackupFilename())
+                .putExtra(Intent.EXTRA_TITLE, BackupFilename.create())
 
             startActivityForResult(intent, CODE_BACKUP_CREATE)
         } catch (e: ActivityNotFoundException) {

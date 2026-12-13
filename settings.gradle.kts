@@ -34,6 +34,7 @@ rootProject.name = "Yokai"
 include(":app")
 include(":core:archive")
 include(":core:main")
+include(":core:rust")
 include(":data")
 include(":domain")
 include(":i18n")

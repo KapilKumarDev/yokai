@@ -11,12 +11,13 @@ import eu.kanade.tachiyomi.data.track.mangaupdates.dto.copyTo
 import eu.kanade.tachiyomi.data.track.mangaupdates.dto.toTrackSearch
 import eu.kanade.tachiyomi.data.track.model.TrackSearch
 import eu.kanade.tachiyomi.data.track.updateNewTrackInfo
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
+import uniffi.yokai_track.Tracker
 import yokai.i18n.MR
 import yokai.util.lang.getString
 
 class MangaUpdates(private val context: Context, id: Long) : TrackService(id) {
+
+    override val tracker = Tracker.MANGA_UPDATES
 
     companion object {
         const val READING_LIST = 0
@@ -41,16 +42,6 @@ class MangaUpdates(private val context: Context, id: Long) : TrackService(id) {
 
     override fun getLogoColor() = Color.argb(0, 146, 160, 173)
 
-    override fun getStatusList(): List<Int> {
-        return listOf(READING_LIST, COMPLETE_LIST, ON_HOLD_LIST, UNFINISHED_LIST, WISH_LIST)
-    }
-
-    override fun isCompletedStatus(index: Int) = getStatusList()[index] == COMPLETE_LIST
-
-    override fun completedStatus() = COMPLETE_LIST
-    override fun readingStatus() = READING_LIST
-    override fun planningStatus() = WISH_LIST
-
     override fun getStatus(status: Int): String = with(context) {
         when (status) {
             READING_LIST -> getString(MR.strings.reading_list)
@@ -72,24 +63,6 @@ class MangaUpdates(private val context: Context, id: Long) : TrackService(id) {
             else -> ""
         }
     }
-
-    private val _scoreList = (0..10)
-        .flatMap { decimal ->
-            when (decimal) {
-                0 -> listOf("-")
-                10 -> listOf("10.0")
-                else -> (0..9).map { fraction ->
-                    "$decimal.$fraction"
-                }
-            }
-        }
-        .toImmutableList()
-
-    override fun getScoreList(): ImmutableList<String> = _scoreList
-
-    override fun indexToScore(index: Int): Float = if (index == 0) 0f else _scoreList[index].toFloat()
-
-    override fun displayScore(track: Track): String = track.score.toString()
 
     override suspend fun add(track: Track): Track {
         track.score = DEFAULT_SCORE.toFloat()

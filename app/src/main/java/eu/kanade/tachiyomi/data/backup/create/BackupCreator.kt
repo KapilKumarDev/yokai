@@ -5,23 +5,22 @@ import android.net.Uri
 import co.touchlab.kermit.Logger
 import com.hippo.unifile.UniFile
 import eu.kanade.tachiyomi.data.backup.BackupFileValidator
-import eu.kanade.tachiyomi.data.backup.models.BackupCategory
-import eu.kanade.tachiyomi.data.backup.models.BackupManga
-import eu.kanade.tachiyomi.data.backup.models.BackupPreference
-import eu.kanade.tachiyomi.data.backup.models.BackupSource
-import eu.kanade.tachiyomi.data.backup.models.BackupSourcePreferences
+import eu.kanade.tachiyomi.data.backup.BackupFilename
 import eu.kanade.tachiyomi.data.backup.create.creators.CategoriesBackupCreator
 import eu.kanade.tachiyomi.data.backup.create.creators.MangaBackupCreator
 import eu.kanade.tachiyomi.data.backup.create.creators.PreferenceBackupCreator
 import eu.kanade.tachiyomi.data.backup.create.creators.SourcesBackupCreator
-import eu.kanade.tachiyomi.data.backup.models.Backup
 import eu.kanade.tachiyomi.domain.manga.models.Manga
 import java.io.FileOutputStream
 import java.time.Instant
-import kotlinx.serialization.protobuf.ProtoBuf
-import okio.buffer
-import okio.gzip
-import okio.sink
+import uniffi.yokai_backup.Backup
+import uniffi.yokai_backup.BackupCategory
+import uniffi.yokai_backup.BackupException
+import uniffi.yokai_backup.BackupManga
+import uniffi.yokai_backup.BackupPreference
+import uniffi.yokai_backup.BackupSource
+import uniffi.yokai_backup.BackupSourcePreferences
+import uniffi.yokai_backup.encodeBackup
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import yokai.domain.backup.BackupPreferences
@@ -38,7 +37,6 @@ class BackupCreator(
     private val getManga: GetManga = Injekt.get(),
 ) {
 
-    val parser = ProtoBuf
     private val backupPreferences: BackupPreferences = Injekt.get()
 
     /**
@@ -56,14 +54,14 @@ class BackupCreator(
 
                 // Delete older backups
                 val numberOfBackups = backupPreferences.numberOfBackups().get()
-                dir?.listFiles { _, filename -> Backup.filenameRegex.matches(filename) }
+                dir?.listFiles { _, filename -> BackupFilename.isBackup(filename) }
                     .orEmpty()
                     .sortedByDescending { it.name }
                     .drop(numberOfBackups - 1)
                     .forEach { it.delete() }
 
                 // Create new file to place backup
-                dir?.createFile(Backup.getBackupFilename())
+                dir?.createFile(BackupFilename.create())
             } else {
                 UniFile.fromUri(context, uri)
             } ?: throw IllegalStateException("Unable to retrieve backup destination")
@@ -82,15 +80,16 @@ class BackupCreator(
                 backupSourcePreferences = backupSourcePreferences(options),
             )
 
-            val byteArray = parser.encodeToByteArray(Backup.serializer(), backup)
-            if (byteArray.isEmpty()) {
+            val byteArray = try {
+                encodeBackup(backup)
+            } catch (e: BackupException.Empty) {
                 throw IllegalStateException(context.getString(MR.strings.empty_backup_error))
             }
 
             file.openOutputStream().also {
                 // Force overwrite old file
                 (it as? FileOutputStream)?.channel?.truncate(0)
-            }.sink().gzip().buffer().use { it.write(byteArray) }
+            }.use { it.write(byteArray) }
             val fileUri = file.uri
 
             // Make sure it's a valid backup file

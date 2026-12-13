@@ -18,7 +18,7 @@ import yokai.domain.chapter.interactor.GetChapter
 import yokai.domain.chapter.interactor.InsertChapter
 import yokai.domain.chapter.interactor.UpdateChapter
 import yokai.domain.chapter.models.ChapterUpdate
-import yokai.domain.chapter.services.ChapterRecognition
+import uniffi.yokai_domain.parseChapterNumber
 import yokai.domain.library.LibraryPreferences
 import yokai.domain.manga.interactor.GetExcludedScanlators
 import yokai.domain.manga.interactor.UpdateManga
@@ -93,7 +93,7 @@ suspend fun syncChaptersWithSource(
         if (source is HttpSource) {
             source.prepareNewChapter(chapter, manga)
         }
-        chapter.chapter_number = ChapterRecognition.parseChapterNumber(chapter.name, manga.title, chapter.chapter_number)
+        chapter.chapter_number = parseChapterNumber(chapter.name, manga.title, chapter.chapter_number)
 
         val dbChapter = dbChapters.find { it.url == chapter.url }
 

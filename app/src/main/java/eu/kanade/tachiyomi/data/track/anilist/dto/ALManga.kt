@@ -2,12 +2,13 @@ package eu.kanade.tachiyomi.data.track.anilist.dto
 
 import eu.kanade.tachiyomi.data.database.models.Track
 import eu.kanade.tachiyomi.data.track.TrackManager
-import eu.kanade.tachiyomi.data.track.anilist.Anilist
 import eu.kanade.tachiyomi.data.track.anilist.AnilistApi
 import eu.kanade.tachiyomi.data.track.model.TrackSearch
 import eu.kanade.tachiyomi.util.lang.htmlDecode
 import java.text.SimpleDateFormat
 import java.util.Locale
+import uniffi.yokai_track.Tracker
+import uniffi.yokai_track.fromApiStatus
 
 data class ALManga(
     val remoteId: Long,
@@ -53,22 +54,12 @@ data class ALUserManga(
     fun toTrack() = Track.create(TrackManager.ANILIST).apply {
         media_id = manga.remoteId
         title = manga.title
-        status = toTrackStatus()
+        status = fromApiStatus(Tracker.ANI_LIST, listStatus)
         score = scoreRaw.toFloat()  // TODO: Turn to Double
         started_reading_date = startDateFuzzy
         finished_reading_date = completedDateFuzzy
         last_chapter_read = chaptersRead.toFloat()  // TODO: Turn to Double
         library_id = libraryId
         total_chapters = manga.totalChapters
-    }
-
-    private fun toTrackStatus() = when (listStatus) {
-        "CURRENT" -> Anilist.READING
-        "COMPLETED" -> Anilist.COMPLETED
-        "PAUSED" -> Anilist.ON_HOLD
-        "DROPPED" -> Anilist.DROPPED
-        "PLANNING" -> Anilist.PLAN_TO_READ
-        "REPEATING" -> Anilist.REREADING
-        else -> throw NotImplementedError("Unknown status: $listStatus")
     }
 }

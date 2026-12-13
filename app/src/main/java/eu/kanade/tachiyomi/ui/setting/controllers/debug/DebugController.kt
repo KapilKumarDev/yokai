@@ -29,12 +29,6 @@ class DebugController : SettingsLegacyController() {
                 router.pushController(WorkerInfoController().withFadeTransaction())
             }
         }
-        preference {
-            title = BackupSchemaController.title
-            onClick {
-                router.pushController(BackupSchemaController().withFadeTransaction())
-            }
-        }
         preferenceCategory {
             title = "App Info"
             preference {

@@ -9,15 +9,16 @@ import eu.kanade.tachiyomi.data.track.TrackService
 import eu.kanade.tachiyomi.data.track.anilist.dto.ALOAuth
 import eu.kanade.tachiyomi.data.track.updateNewTrackInfo
 import eu.kanade.tachiyomi.util.system.e
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import uniffi.yokai_track.Tracker
 import uy.kohesive.injekt.injectLazy
 import yokai.i18n.MR
 import yokai.util.lang.getString
 
 class Anilist(private val context: Context, id: Long) : TrackService(id) {
+
+    override val tracker = Tracker.ANI_LIST
 
     companion object {
         const val READING = 1
@@ -43,9 +44,9 @@ class Anilist(private val context: Context, id: Long) : TrackService(id) {
 
     private val api by lazy { AnilistApi(client, interceptor) }
 
-    override val supportsReadingDates: Boolean = true
-
     private val scorePreference = trackPreferences.anilistScoreType()
+
+    override val scoreType: String get() = scorePreference.get()
 
     init {
         // If the preference is an int from APIv1, logout user to force using APIv2
@@ -64,14 +65,6 @@ class Anilist(private val context: Context, id: Long) : TrackService(id) {
     override fun getTrackerColor() = Color.rgb(2, 169, 255)
 
     override fun getLogoColor() = Color.rgb(18, 25, 35)
-
-    override fun getStatusList() = listOf(READING, PLAN_TO_READ, COMPLETED, REREADING, ON_HOLD, DROPPED)
-
-    override fun isCompletedStatus(index: Int) = getStatusList()[index] == COMPLETED
-
-    override fun completedStatus() = COMPLETED
-    override fun readingStatus() = READING
-    override fun planningStatus() = PLAN_TO_READ
 
     override fun getStatus(status: Int): String = with(context) {
         when (status) {
@@ -94,66 +87,6 @@ class Anilist(private val context: Context, id: Long) : TrackService(id) {
             DROPPED -> getString(MR.strings.dropped)
             REREADING -> getString(MR.strings.rereading)
             else -> ""
-        }
-    }
-
-    override fun getScoreList(): ImmutableList<String> {
-        return when (scorePreference.get()) {
-            // 10 point
-            POINT_10 -> IntRange(0, 10).map(Int::toString).toImmutableList()
-            // 100 point
-            POINT_100 -> IntRange(0, 100).map(Int::toString).toImmutableList()
-            // 5 stars
-            POINT_5 -> IntRange(0, 5).map { "$it ★" }.toImmutableList()
-            // Smiley
-            POINT_3 -> listOf("-", "😦", "😐", "😊").toImmutableList()
-            // 10 point decimal
-            POINT_10_DECIMAL -> IntRange(0, 100).map { (it / 10f).toString() }.toImmutableList()
-            else -> throw Exception("Unknown score type")
-        }
-    }
-
-    override fun indexToScore(index: Int): Float {
-        return when (scorePreference.get()) {
-            // 10 point
-            POINT_10 -> index * 10f
-            // 100 point
-            POINT_100 -> index.toFloat()
-            // 5 stars
-            POINT_5 -> when (index) {
-                0 -> 0f
-                else -> index * 20f - 10f
-            }
-            // Smiley
-            POINT_3 -> when (index) {
-                0 -> 0f
-                else -> index * 25f + 10f
-            }
-            // 10 point decimal
-            POINT_10_DECIMAL -> index.toFloat()
-            else -> throw Exception("Unknown score type")
-        }
-    }
-
-    override fun get10PointScore(score: Float) = score / 10
-
-    override fun displayScore(track: Track): String {
-        val score = track.score
-
-        return when (scorePreference.get()) {
-            POINT_5 -> when (score) {
-                0f -> "0 ★"
-                else -> "${((score + 10) / 20).toInt()} ★"
-            }
-
-            POINT_3 -> when {
-                score == 0f -> "0"
-                score <= 35 -> "😦"
-                score <= 60 -> "😐"
-                else -> "😊"
-            }
-
-            else -> track.toApiScore()
         }
     }
 

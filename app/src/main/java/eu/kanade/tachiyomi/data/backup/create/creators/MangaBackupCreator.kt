@@ -1,12 +1,13 @@
 package eu.kanade.tachiyomi.data.backup.create.creators
 
 import eu.kanade.tachiyomi.data.backup.create.BackupOptions
-import eu.kanade.tachiyomi.data.backup.models.BackupChapter
-import eu.kanade.tachiyomi.data.backup.models.BackupHistory
-import eu.kanade.tachiyomi.data.backup.models.BackupManga
-import eu.kanade.tachiyomi.data.backup.models.BackupTracking
+import eu.kanade.tachiyomi.data.backup.mapBackupChapter
+import eu.kanade.tachiyomi.data.backup.toBackupManga
+import eu.kanade.tachiyomi.data.backup.toBackupTracking
 import eu.kanade.tachiyomi.data.library.CustomMangaManager
 import eu.kanade.tachiyomi.domain.manga.models.Manga
+import uniffi.yokai_backup.BackupHistory
+import uniffi.yokai_backup.BackupManga
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import yokai.data.DatabaseHandler
@@ -41,7 +42,7 @@ class MangaBackupCreator(
     private suspend fun backupManga(manga: Manga, options: BackupOptions): BackupManga {
         val excludedScanlators = manga.id?.let { getExcludedScanlators.await(it) }.orEmpty()
         // Entry for this manga
-        val mangaObject = BackupManga.copyFrom(manga, excludedScanlators, if (options.customInfo) customMangaManager else null)
+        var mangaObject = manga.toBackupManga(excludedScanlators, if (options.customInfo) customMangaManager else null)
 
         // Check if user wants chapter information in backup
         if (options.chapters) {
@@ -51,11 +52,11 @@ class MangaBackupCreator(
                     chaptersQueries.getChaptersByMangaId(
                         it,
                         0,  // We want all chapters, so ignore scanlator filter
-                        BackupChapter::mapper)
+                        ::mapBackupChapter)
                 }
             }.orEmpty()
             if (chapters.isNotEmpty()) {
-                mangaObject.chapters = chapters
+                mangaObject = mangaObject.copy(chapters = chapters)
             }
         }
 
@@ -66,7 +67,7 @@ class MangaBackupCreator(
                 getCategories.awaitByMangaId(it)
             }.orEmpty()
             if (categoriesForManga.isNotEmpty()) {
-                mangaObject.categories = categoriesForManga.mapNotNull { it.order }
+                mangaObject = mangaObject.copy(categories = categoriesForManga.mapNotNull { it.order })
             }
         }
 
@@ -76,7 +77,7 @@ class MangaBackupCreator(
                 getTrack.awaitAllByMangaId(it)
             }.orEmpty()
             if (tracks.isNotEmpty()) {
-                mangaObject.tracking = tracks.map { BackupTracking.copyFrom(it) }
+                mangaObject = mangaObject.copy(tracking = tracks.map { it.toBackupTracking() })
             }
         }
 
@@ -91,7 +92,7 @@ class MangaBackupCreator(
                     url?.let { BackupHistory(url, history.last_read, history.time_read) }
                 }
                 if (history.isNotEmpty()) {
-                    mangaObject.history = history
+                    mangaObject = mangaObject.copy(history = history)
                 }
             }
         }

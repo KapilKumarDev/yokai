@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.data.backup.restore.restorers
 
-import eu.kanade.tachiyomi.data.backup.models.BackupCategory
+import eu.kanade.tachiyomi.data.backup.toCategoryImpl
+import uniffi.yokai_backup.BackupCategory
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import yokai.data.DatabaseHandler
@@ -14,7 +15,7 @@ class CategoriesBackupRestorer(
         // Get categories from file and from db
         handler.await(true) {
             // Iterate over them
-            backupCategories.map { it.getCategoryImpl() }.forEach { category ->
+            backupCategories.map { it.toCategoryImpl() }.forEach { category ->
                 // Used to know if the category is already in the db
                 var found = false
                 for (dbCategory in getCategories.await()) {

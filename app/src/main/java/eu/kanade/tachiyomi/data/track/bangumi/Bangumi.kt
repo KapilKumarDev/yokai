@@ -10,15 +10,16 @@ import eu.kanade.tachiyomi.data.track.bangumi.dto.BGMOAuth
 import eu.kanade.tachiyomi.data.track.model.TrackSearch
 import eu.kanade.tachiyomi.data.track.updateNewTrackInfo
 import eu.kanade.tachiyomi.util.system.e
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import uniffi.yokai_track.Tracker
 import uy.kohesive.injekt.injectLazy
 import yokai.i18n.MR
 import yokai.util.lang.getString
 
 class Bangumi(private val context: Context, id: Long) : TrackService(id) {
+
+    override val tracker = Tracker.BANGUMI
 
     override fun nameRes() = MR.strings.bangumi
 
@@ -27,14 +28,6 @@ class Bangumi(private val context: Context, id: Long) : TrackService(id) {
     private val interceptor by lazy { BangumiInterceptor(this) }
 
     private val api by lazy { BangumiApi(id, client, interceptor) }
-
-    override fun getScoreList(): ImmutableList<String> {
-        return IntRange(0, 10).map(Int::toString).toImmutableList()
-    }
-
-    override fun displayScore(track: Track): String {
-        return track.score.toInt().toString()
-    }
 
     override suspend fun update(track: Track, setToRead: Boolean): Track {
         updateTrackStatus(track, setToRead, setToComplete = true, mustReadToComplete = false)
@@ -83,16 +76,6 @@ class Bangumi(private val context: Context, id: Long) : TrackService(id) {
     override fun getTrackerColor() = Color.rgb(240, 147, 155)
 
     override fun getLogoColor() = Color.rgb(240, 145, 153)
-
-    override fun getStatusList(): List<Int> {
-        return listOf(READING, COMPLETED, ON_HOLD, DROPPED, PLAN_TO_READ)
-    }
-
-    override fun isCompletedStatus(index: Int) = getStatusList()[index] == COMPLETED
-
-    override fun completedStatus(): Int = COMPLETED
-    override fun readingStatus() = READING
-    override fun planningStatus() = PLAN_TO_READ
 
     override fun getStatus(status: Int): String = with(context) {
         when (status) {

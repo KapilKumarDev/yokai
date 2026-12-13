@@ -27,6 +27,10 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
+import uniffi.yokai_track.Tracker
+import uniffi.yokai_track.kitsuApiScore
+import uniffi.yokai_track.kitsuDateFromMillis
+import uniffi.yokai_track.toApiStatus
 import uy.kohesive.injekt.injectLazy
 
 class KitsuApi(private val client: OkHttpClient, interceptor: KitsuInterceptor) {
@@ -41,7 +45,7 @@ class KitsuApi(private val client: OkHttpClient, interceptor: KitsuInterceptor) 
                 putJsonObject("data") {
                     put("type", "libraryEntries")
                     putJsonObject("attributes") {
-                        put("status", track.toApiStatus())
+                        put("status", toApiStatus(Tracker.KITSU, track.status))
                         put("progress", track.last_chapter_read.toInt())
                     }
                     putJsonObject("relationships") {
@@ -86,15 +90,15 @@ class KitsuApi(private val client: OkHttpClient, interceptor: KitsuInterceptor) 
                     put("type", "libraryEntries")
                     put("id", track.media_id)
                     putJsonObject("attributes") {
-                        put("status", track.toApiStatus())
+                        put("status", toApiStatus(Tracker.KITSU, track.status))
                         val chapterCount = listOfNotNull(
                             track.total_chapters.takeIf { it > 0L },
                             track.last_chapter_read.toLong(),
                         )
                         put("progress", chapterCount.minOrNull())
-                        put("ratingTwenty", track.toApiScore())
-                        put("startedAt", KitsuDateHelper.convert(track.started_reading_date))
-                        put("finishedAt", KitsuDateHelper.convert(track.finished_reading_date))
+                        put("ratingTwenty", kitsuApiScore(track.score))
+                        put("startedAt", kitsuDateFromMillis(track.started_reading_date))
+                        put("finishedAt", kitsuDateFromMillis(track.finished_reading_date))
                     }
                 }
             }

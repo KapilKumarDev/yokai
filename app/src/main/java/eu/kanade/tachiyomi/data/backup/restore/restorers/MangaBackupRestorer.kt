@@ -1,8 +1,9 @@
 package eu.kanade.tachiyomi.data.backup.restore.restorers
 
-import eu.kanade.tachiyomi.data.backup.models.BackupCategory
-import eu.kanade.tachiyomi.data.backup.models.BackupHistory
-import eu.kanade.tachiyomi.data.backup.models.BackupManga
+import eu.kanade.tachiyomi.data.backup.toChapterImpls
+import eu.kanade.tachiyomi.data.backup.toCustomMangaInfo
+import eu.kanade.tachiyomi.data.backup.toMangaImpl
+import eu.kanade.tachiyomi.data.backup.toTrackImpls
 import eu.kanade.tachiyomi.data.database.models.Chapter
 import eu.kanade.tachiyomi.data.database.models.History
 import eu.kanade.tachiyomi.data.database.models.MangaCategory
@@ -15,6 +16,9 @@ import eu.kanade.tachiyomi.util.chapter.ChapterUtil
 import eu.kanade.tachiyomi.util.manga.MangaUtil
 import eu.kanade.tachiyomi.util.system.launchNow
 import kotlin.math.max
+import uniffi.yokai_backup.BackupCategory
+import uniffi.yokai_backup.BackupHistory
+import uniffi.yokai_backup.BackupManga
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import yokai.data.DatabaseHandler
@@ -56,13 +60,12 @@ class MangaBackupRestorer(
         onComplete: (Manga) -> Unit,
         onError: (Manga, Throwable) -> Unit,
     ) {
-        val manga = backupManga.getMangaImpl()
-        val chapters = backupManga.getChaptersImpl()
+        val manga = backupManga.toMangaImpl()
+        val chapters = backupManga.toChapterImpls()
         val categories = backupManga.categories
-        val history =
-            backupManga.brokenHistory.map { BackupHistory(it.url, it.lastRead, it.readDuration) } + backupManga.history
-        val tracks = backupManga.getTrackingImpl()
-        val customManga = backupManga.getCustomMangaInfo()
+        val history = backupManga.history
+        val tracks = backupManga.toTrackImpls()
+        val customManga = backupManga.toCustomMangaInfo()
         val filteredScanlators = backupManga.excludedScanlators
 
         try {

@@ -148,6 +148,7 @@ android {
 dependencies {
     implementation(projects.core.archive)
     implementation(projects.core.main)
+    implementation(projects.core.rust)
     implementation(projects.data)
     implementation(projects.domain)
     implementation(projects.i18n)

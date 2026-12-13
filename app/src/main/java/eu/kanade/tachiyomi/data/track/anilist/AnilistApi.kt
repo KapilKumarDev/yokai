@@ -26,6 +26,8 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody.Companion.toRequestBody
+import uniffi.yokai_track.Tracker
+import uniffi.yokai_track.toApiStatus
 import uy.kohesive.injekt.injectLazy
 
 class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
@@ -44,7 +46,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                 putJsonObject("variables") {
                     put("mangaId", track.media_id)
                     put("progress", track.last_chapter_read.toInt())
-                    put("status", track.toApiStatus())
+                    put("status", toApiStatus(Tracker.ANI_LIST, track.status))
                     put("startedAt", createDate(track.started_reading_date))
                     put("completedAt", createDate(track.finished_reading_date))
                 }
@@ -66,7 +68,7 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
                 putJsonObject("variables") {
                     put("listId", track.library_id)
                     put("progress", track.last_chapter_read.toInt())
-                    put("status", track.toApiStatus())
+                    put("status", toApiStatus(Tracker.ANI_LIST, track.status))
                     put("score", track.score.toInt())
                     put("startedAt", createDate(track.started_reading_date))
                     put("completedAt", createDate(track.finished_reading_date))

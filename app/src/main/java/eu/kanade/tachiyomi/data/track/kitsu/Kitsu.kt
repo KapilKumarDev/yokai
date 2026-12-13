@@ -10,16 +10,16 @@ import eu.kanade.tachiyomi.data.track.kitsu.dto.KitsuOAuth
 import eu.kanade.tachiyomi.data.track.model.TrackSearch
 import eu.kanade.tachiyomi.data.track.updateNewTrackInfo
 import eu.kanade.tachiyomi.util.system.e
-import java.text.DecimalFormat
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import uniffi.yokai_track.Tracker
 import uy.kohesive.injekt.injectLazy
 import yokai.i18n.MR
 import yokai.util.lang.getString
 
 class Kitsu(private val context: Context, id: Long) : TrackService(id) {
+
+    override val tracker = Tracker.KITSU
 
     companion object {
         const val READING = 1
@@ -34,8 +34,6 @@ class Kitsu(private val context: Context, id: Long) : TrackService(id) {
 
     override fun nameRes() = MR.strings.kitsu
 
-    override val supportsReadingDates: Boolean = true
-
     private val json: Json by injectLazy()
 
     private val interceptor by lazy { KitsuInterceptor(this) }
@@ -47,16 +45,6 @@ class Kitsu(private val context: Context, id: Long) : TrackService(id) {
     override fun getTrackerColor() = Color.rgb(253, 117, 92)
 
     override fun getLogoColor() = Color.rgb(51, 37, 50)
-
-    override fun getStatusList(): List<Int> {
-        return listOf(READING, PLAN_TO_READ, COMPLETED, ON_HOLD, DROPPED)
-    }
-
-    override fun isCompletedStatus(index: Int) = getStatusList()[index] == COMPLETED
-
-    override fun completedStatus(): Int = COMPLETED
-    override fun readingStatus() = READING
-    override fun planningStatus() = PLAN_TO_READ
 
     override fun getStatus(status: Int): String = with(context) {
         when (status) {
@@ -78,20 +66,6 @@ class Kitsu(private val context: Context, id: Long) : TrackService(id) {
             DROPPED -> getString(MR.strings.dropped)
             else -> ""
         }
-    }
-
-    override fun getScoreList(): ImmutableList<String> {
-        val df = DecimalFormat("0.#")
-        return (listOf("0") + IntRange(2, 20).map { df.format(it / 2f) }).toImmutableList()
-    }
-
-    override fun indexToScore(index: Int): Float {
-        return if (index > 0) (index + 1) / 2f else 0f
-    }
-
-    override fun displayScore(track: Track): String {
-        val df = DecimalFormat("0.#")
-        return df.format(track.score)
     }
 
     override suspend fun update(track: Track, setToRead: Boolean): Track {

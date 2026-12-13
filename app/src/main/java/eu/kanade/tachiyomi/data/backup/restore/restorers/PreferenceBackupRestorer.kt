@@ -5,19 +5,14 @@ import eu.kanade.tachiyomi.core.preference.AndroidPreferenceStore
 import eu.kanade.tachiyomi.core.preference.PreferenceStore
 import eu.kanade.tachiyomi.core.preference.getEnum
 import eu.kanade.tachiyomi.data.backup.create.BackupCreatorJob
-import eu.kanade.tachiyomi.data.backup.models.BackupPreference
-import eu.kanade.tachiyomi.data.backup.models.BackupSourcePreferences
-import eu.kanade.tachiyomi.data.backup.models.BooleanPreferenceValue
-import eu.kanade.tachiyomi.data.backup.models.FloatPreferenceValue
-import eu.kanade.tachiyomi.data.backup.models.IntPreferenceValue
-import eu.kanade.tachiyomi.data.backup.models.LongPreferenceValue
-import eu.kanade.tachiyomi.data.backup.models.StringPreferenceValue
-import eu.kanade.tachiyomi.data.backup.models.StringSetPreferenceValue
 import eu.kanade.tachiyomi.data.library.LibraryUpdateJob
 import eu.kanade.tachiyomi.data.preference.PreferenceKeys
 import eu.kanade.tachiyomi.extension.ExtensionUpdateJob
 import eu.kanade.tachiyomi.source.sourcePreferences
 import eu.kanade.tachiyomi.ui.library.LibrarySort
+import uniffi.yokai_backup.BackupPreference
+import uniffi.yokai_backup.BackupSourcePreferences
+import uniffi.yokai_backup.PreferenceValue
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import yokai.domain.base.BasePreferences
@@ -51,7 +46,7 @@ class PreferenceBackupRestorer(
         val prefs = preferenceStore.getAll()
         toRestore.forEach { (key, value) ->
             // j2k fork differences
-            if (key == "library_sorting_mode" && value is StringPreferenceValue &&
+            if (key == "library_sorting_mode" && value is PreferenceValue.String &&
                 prefs[key] is Int?
             ) {
                 val intValue = LibrarySort.deserialize(value.value)
@@ -61,19 +56,19 @@ class PreferenceBackupRestorer(
             // end j2k fork differences
 
             // << Yokai-J2K compat
-            if (key == "extension_installer" && value is IntPreferenceValue) {
+            if (key == "extension_installer" && value is PreferenceValue.Int) {
                 val enum = BasePreferences.ExtensionInstaller.migrate(value.value)
                 preferenceStore.getEnum(key, enum).set(enum)
                 return@forEach
             }
 
-            if (key == PreferenceKeys.pagerCutoutBehavior && value is IntPreferenceValue) {
+            if (key == PreferenceKeys.pagerCutoutBehavior && value is PreferenceValue.Int) {
                 val enum = ReaderPreferences.CutoutBehaviour.migrate(value.value)
                 preferenceStore.getEnum(key, enum).set(enum)
                 return@forEach
             }
 
-            if (key == "landscape_cutout_behavior" && value is IntPreferenceValue) {
+            if (key == "landscape_cutout_behavior" && value is PreferenceValue.Int) {
                 val enum = ReaderPreferences.LandscapeCutoutBehaviour.migrate(value.value)
                 preferenceStore.getEnum(key, enum).set(enum)
                 return@forEach
@@ -81,34 +76,34 @@ class PreferenceBackupRestorer(
             // >> Yokai-J2K compat
 
             when (value) {
-                is IntPreferenceValue -> {
+                is PreferenceValue.Int -> {
                     if (prefs[key] is Int?) {
                         preferenceStore.getInt(key).set(value.value)
                     }
                 }
-                is LongPreferenceValue -> {
+                is PreferenceValue.Long -> {
                     if (prefs[key] is Long?) {
                         preferenceStore.getLong(key).set(value.value)
                     }
                 }
-                is FloatPreferenceValue -> {
+                is PreferenceValue.Float -> {
                     if (prefs[key] is Float?) {
                         preferenceStore.getFloat(key).set(value.value)
                     }
                 }
-                is StringPreferenceValue -> {
+                is PreferenceValue.String -> {
                     if (prefs[key] is String?) {
                         preferenceStore.getString(key).set(value.value)
                     }
                 }
-                is BooleanPreferenceValue -> {
+                is PreferenceValue.Boolean -> {
                     if (prefs[key] is Boolean?) {
                         preferenceStore.getBoolean(key).set(value.value)
                     }
                 }
-                is StringSetPreferenceValue -> {
+                is PreferenceValue.StringSet -> {
                     if (prefs[key] is Set<*>?) {
-                        preferenceStore.getStringSet(key).set(value.value)
+                        preferenceStore.getStringSet(key).set(value.value.toSet())
                     }
                 }
             }

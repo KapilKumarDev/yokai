@@ -30,6 +30,9 @@ import okhttp3.Headers
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
+import uniffi.yokai_track.Tracker
+import uniffi.yokai_track.fromApiStatus
+import uniffi.yokai_track.toApiStatus
 import uy.kohesive.injekt.injectLazy
 
 class MyAnimeListApi(private val client: OkHttpClient, interceptor: MyAnimeListInterceptor) {
@@ -109,7 +112,7 @@ class MyAnimeListApi(private val client: OkHttpClient, interceptor: MyAnimeListI
     suspend fun updateItem(track: Track): Track {
         return withIOContext {
             val formBodyBuilder = FormBody.Builder()
-                .add("status", track.toApiStatus() ?: "reading")
+                .add("status", toApiStatus(Tracker.MY_ANIME_LIST, track.status))
                 .add("is_rereading", (track.status == MyAnimeList.REREADING).toString())
                 .add("score", track.score.toString())
                 .add("num_chapters_read", track.last_chapter_read.toInt().toString())
@@ -187,7 +190,7 @@ class MyAnimeListApi(private val client: OkHttpClient, interceptor: MyAnimeListI
     private fun parseMangaItem(listStatus: MALListItemStatus, track: Track): Track {
         return track.apply {
             val isRereading = listStatus.isRereading
-            status = if (isRereading) MyAnimeList.REREADING else getStatus(listStatus.status)
+            status = if (isRereading) MyAnimeList.REREADING else fromApiStatus(Tracker.MY_ANIME_LIST, listStatus.status)
             last_chapter_read = listStatus.numChaptersRead.toFloat()
             score = listStatus.score.toFloat()
             listStatus.startDate?.let { started_reading_date = parseDate(it) }

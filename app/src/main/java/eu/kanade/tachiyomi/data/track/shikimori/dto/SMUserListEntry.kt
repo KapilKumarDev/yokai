@@ -2,8 +2,9 @@ package eu.kanade.tachiyomi.data.track.shikimori.dto
 
 import eu.kanade.tachiyomi.data.database.models.Track
 import eu.kanade.tachiyomi.data.track.shikimori.ShikimoriApi
-import eu.kanade.tachiyomi.data.track.shikimori.toTrackStatus
 import kotlinx.serialization.Serializable
+import uniffi.yokai_track.Tracker
+import uniffi.yokai_track.fromApiStatus
 
 @Serializable
 data class SMUserListEntry(
@@ -20,7 +21,7 @@ data class SMUserListEntry(
             library_id = this@SMUserListEntry.id
             last_chapter_read = this@SMUserListEntry.chapters.toFloat()
             score = this@SMUserListEntry.score.toFloat()
-            status = toTrackStatus(this@SMUserListEntry.status)
+            status = fromApiStatus(Tracker.SHIKIMORI, this@SMUserListEntry.status)
             tracking_url = ShikimoriApi.BASE_URL + manga.url
         }
     }

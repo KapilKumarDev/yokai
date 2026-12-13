@@ -25,6 +25,8 @@ import kotlinx.serialization.json.putJsonObject
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody.Companion.toRequestBody
+import uniffi.yokai_track.Tracker
+import uniffi.yokai_track.toApiStatus
 import uy.kohesive.injekt.injectLazy
 
 class ShikimoriApi(
@@ -47,7 +49,7 @@ class ShikimoriApi(
                         put("target_type", "Manga")
                         put("chapters", track.last_chapter_read.toInt())
                         put("score", track.score.toInt())
-                        put("status", track.toApiStatus())
+                        put("status", toApiStatus(Tracker.SHIKIMORI, track.status))
                     }
                 }
                 authClient.newCall(

@@ -1,0 +1,13 @@
+[package]
+name = "yokai-backup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+flate2 = "1.1.11"
+prost = "0.14.6"
+regex = "1.13.2"
+thiserror = "2.0.21"
+uniffi = "0.33.0"
