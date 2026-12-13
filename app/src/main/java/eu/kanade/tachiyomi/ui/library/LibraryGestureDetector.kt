@@ -1,25 +1,39 @@
 package eu.kanade.tachiyomi.ui.library
 
-import android.annotation.SuppressLint
+import android.graphics.Rect
 import android.view.GestureDetector
-import android.view.Gravity
 import android.view.MotionEvent
-import androidx.coordinatorlayout.widget.CoordinatorLayout
-import androidx.core.view.updateLayoutParams
-import eu.kanade.tachiyomi.util.view.hide
+import eu.kanade.tachiyomi.util.system.isLTR
+import eu.kanade.tachiyomi.util.view.activityBinding
 import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.sign
 
-class LibraryGestureDetector(private val controller: LibraryController) : GestureDetector
+class LibraryCategoryGestureDetector(private val controller: LibraryController?) : GestureDetector
 .SimpleOnGestureListener() {
-
+    var locked = false
+    var cancelled = false
+    private val poa = 1.7f
     private var startingX = 0f
     private var startingY = 0f
+
     override fun onDown(e: MotionEvent): Boolean {
+        locked = false
         startingX = e.x
         startingY = e.y
-        return false
+        controller ?: return false
+        val startingOnLibraryView = listOf(
+            controller.activityBinding?.bottomNav,
+            controller.binding.filterBottomSheet.root,
+            controller.binding.categoryHopperFrame,
+            controller.activityBinding?.appBar,
+            controller.visibleHeaderHolder()?.itemView,
+        ).none {
+            val viewRect = Rect()
+            it?.getGlobalVisibleRect(viewRect) == true && viewRect.contains(e.x.toInt(), e.y.toInt())
+        }
+        cancelled = !startingOnLibraryView
+        return startingOnLibraryView
     }
 
     override fun onScroll(
@@ -28,100 +42,58 @@ class LibraryGestureDetector(private val controller: LibraryController) : Gestur
         distanceX: Float,
         distanceY: Float,
     ): Boolean {
-        val distance = (startingX - e2.x) / 50
-        val poa = 1.7f
-        controller.binding.categoryHopperFrame.translationX = abs(distance).pow(poa) * -sign(distance)
-        return super.onScroll(e1, e2, distanceX, distanceY)
+        val firstEvent = e1 ?: return false
+        val controller = controller ?: return false
+        val distance = startingX - e2.x
+        val totalDistanceY = startingY - e2.y
+        controller.binding.libraryGridRecycler.recycler.translationX =
+            if (!cancelled) abs(distance / 50).pow(poa) * -sign(distance / 50) else 0f
+        if (!locked && abs(distance) > 50 && !cancelled) {
+            val ev2 = MotionEvent.obtain(firstEvent)
+            ev2.action = MotionEvent.ACTION_CANCEL
+            controller.binding.swipeRefresh.dispatchTouchEvent(ev2)
+            ev2.recycle()
+            locked = true
+        } else if (abs(totalDistanceY) > 50 && !locked) {
+            cancelled = true
+            return false
+        }
+        return super.onScroll(firstEvent, e2, distanceX, distanceY)
     }
 
-    @SuppressLint("RtlHardcoded")
     override fun onFling(
         e1: MotionEvent?,
         e2: MotionEvent,
         velocityX: Float,
         velocityY: Float,
     ): Boolean {
+        locked = false
+        if (cancelled) {
+            cancelled = false
+            return false
+        }
+        cancelled = false
+        val controller = controller ?: return false
         var result = false
         val diffY = e2.y - startingY
         val diffX = e2.x - startingX
-        val hopperFrame = controller.binding.categoryHopperFrame
-        val animator = controller.binding.categoryHopperFrame.animate().setDuration(150L)
-        animator.translationX(0f)
-        animator.withEndAction {
-            hopperFrame.translationX = 0f
-        }
-        if (abs(diffX) <= abs(diffY) &&
-            abs(diffY) > SWIPE_THRESHOLD &&
-            abs(velocityY) > SWIPE_VELOCITY_THRESHOLD
-        ) {
-            if (diffY <= 0) {
-                controller.showSheet()
-            } else {
-                controller.binding.filterBottomSheet.filterBottomSheet.sheetBehavior?.hide()
-            }
-        } else if (abs(diffX) >= abs(diffY) &&
-            abs(diffX) > SWIPE_THRESHOLD * 5 &&
+        val recycler = controller.binding.libraryGridRecycler.recycler
+        var moved = false
+        if (abs(diffX) >= abs(diffY) &&
+            abs(diffX) > SWIPE_THRESHOLD * 3 &&
             abs(velocityX) > SWIPE_VELOCITY_THRESHOLD &&
             sign(diffX) == sign(velocityX)
         ) {
-            val hopperGravity = (controller.binding.categoryHopperFrame.layoutParams as CoordinatorLayout.LayoutParams).gravity
-            if (diffX <= 0) {
-                animator.translationX(
-                    if (hopperGravity == Gravity.TOP or Gravity.LEFT) {
-                        0f
-                    } else {
-                        (-(controller.view!!.width - controller.binding.categoryHopperFrame.width) / 2).toFloat()
-                    },
-                ).withEndAction {
-                    hopperFrame.updateLayoutParams<CoordinatorLayout.LayoutParams> {
-                        gravity =
-                            Gravity.TOP or (
-                            if (gravity == Gravity.TOP or Gravity.RIGHT) {
-                                controller.preferences.hopperGravity().set(1)
-                                Gravity.CENTER
-                            } else {
-                                controller.preferences.hopperGravity().set(0)
-                                Gravity.LEFT
-                            }
-                            )
-                    }
-                    savePrefs()
-                }
-            } else {
-                animator.translationX(
-                    if (hopperGravity == Gravity.TOP or Gravity.RIGHT) {
-                        0f
-                    } else {
-                        ((controller.view!!.width - hopperFrame.width) / 2).toFloat()
-                    },
-                ).withEndAction {
-                    hopperFrame.updateLayoutParams<CoordinatorLayout.LayoutParams> {
-                        gravity =
-                            Gravity.TOP or (
-                            if (gravity == Gravity.TOP or Gravity.LEFT) {
-                                controller.preferences.hopperGravity().set(1)
-                                Gravity.CENTER
-                            } else {
-                                controller.preferences.hopperGravity().set(2)
-                                Gravity.RIGHT
-                            }
-                            )
-                    }
-                    savePrefs()
-                }
-            }
+            moved = controller.jumpToNextCategory((diffX >= 0).xor(controller.binding.root.resources.isLTR))
             result = true
         }
-        animator.start()
-        return result
-    }
-
-    private fun savePrefs() {
-        if (!controller.hasMovedHopper) {
-            controller.preferences.shownHopperSwipeTutorial().set(true)
+        if (!result || !moved) {
+            val animator = controller.binding.libraryGridRecycler.recycler.animate().setDuration(150L)
+            animator.translationX(0f)
+            animator.withEndAction { recycler.translationX = 0f }
+            animator.start()
         }
-        controller.hopperGravity = controller.preferences.hopperGravity().get()
-        controller.binding.categoryHopperFrame.translationX = 0f
+        return result
     }
 
     private companion object {

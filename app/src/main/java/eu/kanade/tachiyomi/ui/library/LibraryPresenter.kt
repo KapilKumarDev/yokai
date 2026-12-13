@@ -304,11 +304,16 @@ class LibraryPresenter(
         )
     }
 
+    /** Makes sure [currentCategory] points at a category that is actually displayed. */
+    private fun resolveCurrentCategory() {
+        if (categories.isEmpty() || categories.any { it.id == currentCategoryId }) return
+        currentCategory = categories.find { it.order == preferences.lastUsedCategory().get() }
+            ?: categories.first()
+    }
+
     fun restoreLibrary() {
         val show = showAllCategories || !libraryIsGrouped || categories.size == 1
-        if (!show && currentCategoryId == -1) {
-            currentCategory = categories.find { it.order == preferences.lastUsedCategory().get() }
-        }
+        if (!show) resolveCurrentCategory()
         view?.onNextLibraryUpdate(
             if (!show) {
                 libraryToDisplay[currentCategory]
@@ -334,9 +339,7 @@ class LibraryPresenter(
 
         libraryToDisplay = items.toMutableMap()
 
-        if (!showAll && currentCategoryId == -1) {
-            currentCategory = categories.find { it.order == preferences.lastUsedCategory().get() }
-        }
+        if (!showAll) resolveCurrentCategory()
 
         withUIContext {
             view?.onNextLibraryUpdate(

@@ -18,7 +18,7 @@ abstract class Installer(
     internal val finishedQueue: (Installer) -> Unit,
 ) {
 
-    private val extensionManager: ExtensionManager by injectLazy()
+    protected val extensionManager: ExtensionManager by injectLazy()
 
     private var waitingInstall = AtomicReference<Entry>(null)
     private val queue = Collections.synchronizedList(mutableListOf<Entry>())
@@ -45,10 +45,7 @@ abstract class Installer(
         checkQueue()
     }
 
-    @CallSuper
-    open fun processEntry(entry: Entry) {
-        extensionManager.setInstalling(entry.downloadId, entry.uri.hashCode())
-    }
+    abstract fun processEntry(entry: Entry)
 
     open fun cancelEntry(entry: Entry): Boolean {
         return true

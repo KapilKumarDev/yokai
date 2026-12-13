@@ -32,6 +32,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.transition.ChangeBounds
 import androidx.transition.ChangeImageTransform
 import androidx.transition.TransitionManager
@@ -47,6 +48,7 @@ import eu.kanade.tachiyomi.util.system.dpToPx
 import eu.kanade.tachiyomi.util.system.powerManager
 import eu.kanade.tachiyomi.util.system.rootWindowInsetsCompat
 import eu.kanade.tachiyomi.util.view.animateBlur
+import eu.kanade.tachiyomi.util.view.doOnApplyWindowInsetsCompat
 import uy.kohesive.injekt.injectLazy
 import kotlin.math.abs
 import kotlin.math.max
@@ -152,6 +154,10 @@ class FullCoverDialog(val controller: MangaDetailsController, drawable: Drawable
         }
         binding.btnShare.setOnClickListener {
             controller.shareCover()
+        }
+        // Edge-to-edge (targetSdk 35+) ignores decorView.fitsSystemWindows, keep buttons above the nav bar
+        binding.buttonContainer.doOnApplyWindowInsetsCompat { view, insets, padding ->
+            view.updatePadding(bottom = padding.bottom + insets.getInsets(systemBars()).bottom)
         }
 
         val expandedImageView = binding.mangaCoverFull

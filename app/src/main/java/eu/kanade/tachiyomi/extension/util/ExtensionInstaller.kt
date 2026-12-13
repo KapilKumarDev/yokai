@@ -7,13 +7,14 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.net.Uri
-import android.os.Build
 import android.os.Environment
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import co.touchlab.kermit.Logger
 import eu.kanade.tachiyomi.extension.ExtensionInstallerJob
 import eu.kanade.tachiyomi.extension.ExtensionManager
+import eu.kanade.tachiyomi.extension.installer.Installer
+import eu.kanade.tachiyomi.extension.installer.PackageInstallerInstaller
 import eu.kanade.tachiyomi.extension.installer.ShizukuInstaller
 import eu.kanade.tachiyomi.extension.model.InstallStep
 import eu.kanade.tachiyomi.ui.extension.ExtensionIntallInfo
@@ -74,18 +75,23 @@ internal class ExtensionInstaller(private val context: Context) {
     val activeDownloads = hashMapOf<String, Long>()
     private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    private var installer: ShizukuInstaller? = null
+    private var installer: Installer? = null
 
-    private val shizukuInstaller: ShizukuInstaller?
+    private val queueInstaller: Installer?
         get() = installer ?: run {
             try {
-                installer = ShizukuInstaller(context) {
-                    it.onDestroy()
+                val onFinished = { finished: Installer ->
+                    finished.onDestroy()
                     ioScope.launch {
                         delay(500)
                         _downloadsSharedFlow.emit("Finished" to (InstallStep.Installed to null))
                     }
                     installer = null
+                }
+                val basePreferences: BasePreferences by injectLazy()
+                installer = when (basePreferences.extensionInstaller().get()) {
+                    BasePreferences.ExtensionInstaller.SHIZUKU -> ShizukuInstaller(context, onFinished)
+                    else -> PackageInstallerInstaller(context, onFinished)
                 }
             } catch (e: Exception) {
                 ioScope.launchUI {
@@ -262,37 +268,22 @@ internal class ExtensionInstaller(private val context: Context) {
      */
     fun installApk(downloadId: Long, uri: Uri) {
         val pkgName = activeDownloads.entries.find { it.value == downloadId }?.key
-        val useActivity =
-            (pkgName?.let { !ExtensionLoader.isExtensionInstalledByApp(context, pkgName) } ?: true) ||
-                Build.VERSION.SDK_INT < Build.VERSION_CODES.S
         val basePreferences: BasePreferences by injectLazy()
         when (basePreferences.extensionInstaller().get()) {
             BasePreferences.ExtensionInstaller.SHIZUKU -> {
                 pkgName ?: return
                 setInstalling(pkgName, uri.hashCode())
-                shizukuInstaller?.addToQueue(downloadId, pkgName, uri)
+                queueInstaller?.addToQueue(downloadId, pkgName, uri)
             }
             BasePreferences.ExtensionInstaller.PRIVATE -> installPrivately(downloadId, pkgName, uri)
             else -> {
+                pkgName ?: return
                 val extensionManager = Injekt.get<ExtensionManager>()
                 if (extensionManager.installedExtensionsFlow.value.find { it.pkgName == pkgName }?.isShared == false) {
                     installPrivately(downloadId, pkgName, uri)
                     return
                 }
-                val intent =
-                    if (useActivity) {
-                        Intent(context, ExtensionInstallActivity::class.java)
-                    } else {
-                        Intent(context, ExtensionInstallBroadcast::class.java)
-                    }
-                        .setDataAndType(uri, APK_MIME)
-                        .putExtra(EXTRA_DOWNLOAD_ID, downloadId)
-                        .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                if (useActivity) {
-                    context.startActivity(intent)
-                } else {
-                    context.sendBroadcast(intent)
-                }
+                queueInstaller?.addToQueue(downloadId, pkgName, uri)
             }
         }
     }

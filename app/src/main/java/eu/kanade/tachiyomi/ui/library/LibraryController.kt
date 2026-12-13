@@ -336,6 +336,8 @@ open class LibraryController(
             } else {
                 scrollDistance = 0f
             }
+            // Single category mode: presenter owns the current category, the on-screen header may be stale
+            if (!presenter.showAllCategories) return
             val currentCategory = getHeader()?.category ?: return
             if (currentCategory.order != activeCategory) {
                 saveActiveCategory(currentCategory)
@@ -486,11 +488,14 @@ open class LibraryController(
         textAnim?.start()
     }
 
+    private fun currentCategoryIndex(): Int =
+        presenter.categories.indexOfFirst { presenter.currentCategoryId == it.id }
+
     fun isAtTop(): Boolean {
         return if (presenter.showAllCategories) {
             !binding.libraryGridRecycler.recycler.canScrollVertically(-1)
         } else {
-            getVisibleHeader()?.category?.order == presenter.categories.minOfOrNull { it.order }
+            currentCategoryIndex() <= 0
         }
     }
 
@@ -498,7 +503,7 @@ open class LibraryController(
         return if (presenter.showAllCategories) {
             !binding.libraryGridRecycler.recycler.canScrollVertically(1)
         } else {
-            getVisibleHeader()?.category?.order == presenter.categories.maxOfOrNull { it.order }
+            currentCategoryIndex() >= presenter.categories.lastIndex
         }
     }
 
@@ -902,9 +907,7 @@ open class LibraryController(
                 true
             }
         } else {
-            val newOffset =
-                presenter.categories.indexOfFirst { presenter.currentCategoryId == it.id } +
-                    (if (next) 1 else -1)
+            val newOffset = currentCategoryIndex() + (if (next) 1 else -1)
             if (if (!next) {
                 newOffset > -1
             } else {

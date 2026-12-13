@@ -70,7 +70,6 @@ class ShizukuInstaller(
     }
 
     override fun processEntry(entry: Entry) {
-        super.processEntry(entry)
         ioScope.launch {
             var sessionId: String? = null
             try {

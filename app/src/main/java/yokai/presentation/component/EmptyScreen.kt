@@ -118,11 +118,13 @@ private fun EmptyScreenImpl(
     actions: @Composable () -> Unit,
     isTablet: Boolean,
 ) {
+    // Only consume vertical drags when content overflows, otherwise parents (e.g. bottom sheets) can't be dragged
+    val scrollState = rememberScrollState()
     if (isTablet) {
         Column(
             modifier = modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState, enabled = scrollState.maxValue > 0)
                 .padding(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
@@ -143,7 +145,7 @@ private fun EmptyScreenImpl(
         Column(
             modifier = modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState, enabled = scrollState.maxValue > 0)
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,

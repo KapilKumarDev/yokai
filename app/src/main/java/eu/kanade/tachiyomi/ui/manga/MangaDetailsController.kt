@@ -1463,7 +1463,7 @@ class MangaDetailsController :
                 return
             }
             R.id.download_unread -> presenter.chapters.filter { !it.read }
-            R.id.download_all -> presenter.allChapters
+            R.id.download_all -> presenter.chapters
             else -> emptyList()
         }
         if (chaptersToDownload.isNotEmpty()) {
