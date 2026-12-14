@@ -149,11 +149,11 @@ class EditMangaDialog : DialogController {
             if (manga.description != manga.originalDescription) {
                 binding.mangaDescription.append(manga.description ?: "")
             }
-            binding.title.appendOriginalTextOnLongClick(manga.originalTitle)
+            binding.title.appendOriginalTextOnLongClick(manga.ogTitle)
             binding.mangaAuthor.appendOriginalTextOnLongClick(manga.originalAuthor)
             binding.mangaArtist.appendOriginalTextOnLongClick(manga.originalArtist)
             binding.mangaDescription.appendOriginalTextOnLongClick(manga.originalDescription)
-            binding.title.hint = "${context.getString(MR.strings.title)}: ${manga.originalTitle}"
+            binding.title.hint = "${context.getString(MR.strings.title)}: ${manga.ogTitle}"
             if (manga.originalAuthor != null) {
                 binding.mangaAuthor.hint = "${context.getString(MR.strings.author)}: ${manga.originalAuthor}"
             }

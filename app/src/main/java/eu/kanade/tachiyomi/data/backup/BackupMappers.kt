@@ -121,7 +121,7 @@ fun Manga.toBackupManga(
     return BackupManga(
         source = source,
         url = url,
-        title = originalTitle,
+        title = ogTitle,
         artist = originalArtist,
         author = originalAuthor,
         description = originalDescription,

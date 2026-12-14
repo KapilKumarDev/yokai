@@ -130,8 +130,7 @@ android {
             dimension = "default"
         }
         create("dev") {
-            resourceConfigurations.clear()
-            resourceConfigurations.add("en")
+            androidResources.localeFilters.add("en")
             dimension = "default"
         }
     }

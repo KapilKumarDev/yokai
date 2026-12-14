@@ -24,7 +24,7 @@ class SearchController(
     private var manga: Manga? = null,
     private var sources: List<CatalogueSource>? = null,
 ) : GlobalSearchController(
-    manga?.originalTitle,
+    manga?.ogTitle,
     bundle = bundleOf(
         OLD_MANGA to manga?.id,
         SOURCES to sources?.map { it.id }?.toLongArray(),
