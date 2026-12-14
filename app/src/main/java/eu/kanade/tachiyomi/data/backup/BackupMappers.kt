@@ -126,7 +126,7 @@ fun Manga.toBackupManga(
         author = originalAuthor,
         description = originalDescription,
         genre = getOriginalGenres() ?: emptyList(),
-        status = originalStatus,
+        status = ogStatus,
         thumbnailUrl = thumbnail_url,
         dateAdded = date_added,
         viewer = readingModeType,

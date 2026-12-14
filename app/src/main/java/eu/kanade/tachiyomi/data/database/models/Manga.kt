@@ -137,7 +137,7 @@ fun Manga.copyFrom(other: SManga) {
         genre = if (other is Manga) other.originalGenre else other.genre
     }
 
-    status = if (other is Manga) other.originalStatus else other.status
+    status = if (other is Manga) other.ogStatus else other.status
 
     update_strategy = other.update_strategy
 

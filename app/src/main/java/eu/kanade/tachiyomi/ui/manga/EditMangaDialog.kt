@@ -170,7 +170,7 @@ class EditMangaDialog : DialogController {
         }
         setGenreTags(manga.getGenres().orEmpty())
         if (!isLocal) {
-            binding.mangaStatus.originalPosition = manga.originalStatus
+            binding.mangaStatus.originalPosition = manga.ogStatus
             binding.seriesType.originalPosition = manga.seriesType(true) - 1
             infoController.presenter.source.icon()?.let { icon ->
                 val bitD = ImageUtil.resizeBitMapDrawable(icon, resources, 24.dpToPx)

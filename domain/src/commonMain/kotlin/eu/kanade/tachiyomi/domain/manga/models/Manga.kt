@@ -7,7 +7,6 @@ import java.util.Locale
 import yokai.domain.manga.models.MangaUpdate
 
 // TODO: Transform into data class
-@Deprecated("Use data class version", ReplaceWith("yokai.domain.manga.models.Manga"))
 interface Manga : SManga {
 
     var id: Long?
@@ -34,9 +33,6 @@ interface Manga : SManga {
 
     var cover_last_modified: Long
 
-    @Deprecated("Use ogTitle directly instead", ReplaceWith("ogTitle"))
-    val originalTitle: String
-        get() = ogTitle
     val originalAuthor: String?
         get() = ogAuthor ?: author
     val originalArtist: String?
@@ -45,9 +41,6 @@ interface Manga : SManga {
         get() = ogDesc ?: description
     val originalGenre: String?
         get() = ogGenre ?: genre
-    @Deprecated("Use ogStatus directly instead", ReplaceWith("ogStatus"))
-    val originalStatus: Int
-        get() = ogStatus
 
     val hasSameAuthorAndArtist: Boolean
         get() = author == artist || artist.isNullOrBlank() ||
@@ -72,7 +65,7 @@ interface Manga : SManga {
             genre = if (other is Manga) other.originalGenre else other.genre
         }
 
-        status = if (other is Manga) other.originalStatus else other.status
+        status = if (other is Manga) other.ogStatus else other.status
 
         update_strategy = other.update_strategy
 

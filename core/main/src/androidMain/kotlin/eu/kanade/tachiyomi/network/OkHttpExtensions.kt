@@ -23,7 +23,9 @@ import uy.kohesive.injekt.api.get
 val jsonMime = "application/json; charset=utf-8".toMediaType()
 
 @Deprecated("Use suspend APIs instead")
-fun Call.asObservable(): Observable<Response> {
+fun Call.asObservable(): Observable<Response> = toObservable()
+
+private fun Call.toObservable(): Observable<Response> {
     return Observable.unsafeCreate { subscriber ->
         // Since Call is a one-shot type, clone it for each new subscriber.
         val call = clone()
@@ -60,10 +62,9 @@ fun Call.asObservable(): Observable<Response> {
     }
 }
 
-@Suppress("DEPRECATION")
 @Deprecated("Use suspend APIs instead")
 fun Call.asObservableSuccess(): Observable<Response> {
-    return asObservable().doOnNext { response ->
+    return toObservable().doOnNext { response ->
         if (!response.isSuccessful) {
             response.close()
             throw HttpException(response.code)
