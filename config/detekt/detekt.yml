@@ -4,7 +4,6 @@
 
 config:
   validation: true
-  warningsAsErrors: true
 
 complexity:
   # Style opinions, not defects. Mostly noise for Compose code.

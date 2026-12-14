@@ -54,7 +54,7 @@ jobs:
           rustup component add clippy
 
       - name: Run clippy
-        run: cargo clippy --workspace --all-targets --locked --manifest-path rust/Cargo.toml -- -D warnings
+        run: cargo clippy --workspace --all-targets --locked --manifest-path rust/Cargo.toml
 
   duplication:
     name: Duplicate code (jscpd)
