@@ -1,7 +1,8 @@
 import java.util.Locale
 
 plugins {
-    alias(libs.plugins.kotlinter)
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.kotlinter) apply false
     alias(libs.plugins.gradle.versions)
     alias(kotlinx.plugins.serialization) apply false
     alias(libs.plugins.aboutlibraries) apply false
@@ -10,6 +11,31 @@ plugins {
     alias(libs.plugins.google.services) apply false
     alias(libs.plugins.moko) apply false
     alias(libs.plugins.sqldelight) apply false
+}
+
+// ktlint (lintKotlin / formatKotlin) in every module. Rules are set in .editorconfig.
+subprojects {
+    apply(plugin = "org.jmailen.kotlinter")
+}
+
+// One detekt run over the whole repo, no compilation needed. Existing findings are in the baseline.
+// Run: ./gradlew detekt. After fixing baseline entries or adding rules: ./gradlew detektBaseline.
+detekt {
+    source.setFrom(rootDir)
+    config.setFrom("config/detekt/detekt.yml")
+    baseline = file("config/detekt/baseline.xml")
+    buildUponDefaultConfig = true
+    parallel = true
+}
+
+tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+    include("**/*.kt", "**/*.kts")
+    exclude("**/build/**", "**/resources/**", "rust/**", ".git/**", "presentation/widget/**")
+}
+
+tasks.withType<dev.detekt.gradle.DetektCreateBaselineTask>().configureEach {
+    include("**/*.kt", "**/*.kts")
+    exclude("**/build/**", "**/resources/**", "rust/**", ".git/**", "presentation/widget/**")
 }
 
 tasks.named("dependencyUpdates", com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask::class.java).configure {

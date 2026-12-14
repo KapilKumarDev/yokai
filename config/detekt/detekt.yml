@@ -1,0 +1,49 @@
+# Applied on top of detekt's defaults (buildUponDefaultConfig = true).
+# Existing findings live in baseline.xml. Only new code is checked.
+# Unused imports are covered by ktlint (`./gradlew lintKotlin`), not detekt.
+
+config:
+  validation: true
+  warningsAsErrors: true
+
+complexity:
+  # Style opinions, not defects. Mostly noise for Compose code.
+  ComplexCondition:
+    active: false
+  TooManyFunctions:
+    active: false
+  LongParameterList:
+    active: false
+
+style:
+  # ktlint already enforces line length via .editorconfig.
+  MaxLineLength:
+    active: false
+  MagicNumber:
+    active: false
+  ReturnCount:
+    active: false
+  ForbiddenComment:
+    active: false
+  # Redundancy: off by default in detekt.
+  RedundantVisibilityModifier:
+    active: true
+  UnnecessaryBackticks:
+    active: true
+  UnnecessaryInnerClass:
+    active: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+
+empty-blocks:
+  EmptyFunctionBlock:
+    ignoreOverridden: true
+
+standard-library:
+  UnnecessaryLet:
+    active: true
+
+# Dead code rules already on by default: UnusedParameter, UnusedPrivateClass,
+# UnusedPrivateFunction, UnusedPrivateProperty, UnusedVariable, UnreachableCode.

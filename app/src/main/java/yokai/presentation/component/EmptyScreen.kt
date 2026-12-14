@@ -55,7 +55,7 @@ fun EmptyScreen(
         )
     },
     message = message,
-    actions = { EmptyScreenActions(actions, isTablet) },
+    actions = actions,
     isTablet = isTablet,
 )
 
@@ -76,7 +76,7 @@ fun EmptyScreen(
         )
     },
     message = message,
-    actions = { EmptyScreenActions(actions, isTablet) },
+    actions = actions,
     isTablet = isTablet,
 )
 
@@ -115,17 +115,19 @@ private fun EmptyScreenImpl(
     modifier: Modifier = Modifier,
     image: @Composable () -> Unit,
     message: String,
-    actions: @Composable () -> Unit,
+    actions: List<EmptyView.Action>,
     isTablet: Boolean,
 ) {
-    // Only consume vertical drags when content overflows, otherwise parents (e.g. bottom sheets) can't be dragged
+    // A scroll modifier is always hit-tested, even when disabled, and so swallows every touch on the
+    // screen. That blocks parents that need the gesture (bottom sheet drag, pull to refresh), so only
+    // make it scrollable when there are actions that could overflow.
     val scrollState = rememberScrollState()
+    val containerModifier = modifier
+        .fillMaxSize()
+        .then(if (actions.isNotEmpty()) Modifier.verticalScroll(scrollState) else Modifier)
     if (isTablet) {
         Column(
-            modifier = modifier
-                .fillMaxSize()
-                .verticalScroll(scrollState, enabled = scrollState.maxValue > 0)
-                .padding(8.dp),
+            modifier = containerModifier.padding(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -139,14 +141,11 @@ private fun EmptyScreenImpl(
                     style = MaterialTheme.typography.labelMedium,
                 )
             }
-            actions()
+            EmptyScreenActions(actions, isTablet)
         }
     } else {
         Column(
-            modifier = modifier
-                .fillMaxSize()
-                .verticalScroll(scrollState, enabled = scrollState.maxValue > 0)
-                .padding(16.dp),
+            modifier = containerModifier.padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -159,7 +158,7 @@ private fun EmptyScreenImpl(
                 style = MaterialTheme.typography.labelMedium,
                 textAlign = TextAlign.Center,
             )
-            actions()
+            EmptyScreenActions(actions, isTablet)
         }
     }
 }

@@ -1,0 +1,16 @@
+{
+  "path": ["app", "buildSrc", "core", "data", "domain", "i18n", "presentation", "rust", "source"],
+  "format": ["kotlin", "rust"],
+  "ignore": [
+    "**/build/**",
+    "**/src/test/**",
+    "**/src/androidTest/**",
+    "presentation/widget/**",
+    "rust/target/**"
+  ],
+  "minLines": 10,
+  "minTokens": 100,
+  "reporters": ["console"],
+  "baseline": ".jscpd-baseline.json",
+  "failOnNewClones": 0
+}

@@ -26,7 +26,6 @@ import androidx.core.app.ActivityCompat
 import com.google.android.material.color.DynamicColors
 import eu.kanade.tachiyomi.R
 import yokai.i18n.MR
-import yokai.util.lang.getString
 import dev.icerock.moko.resources.compose.stringResource
 import eu.kanade.tachiyomi.core.storage.preference.collectAsState
 import eu.kanade.tachiyomi.data.preference.PreferencesHelper

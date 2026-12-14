@@ -39,15 +39,14 @@ internal fun Project.configureAndroid(commonExtension: CommonExtension<*, *, *, 
             isCoreLibraryDesugaringEnabled = true
         }
     }
+    // Kotlin warnings fail the build. Opt out with -PwarningsAsErrors=false (for example in ~/.gradle/gradle.properties).
+    val warningsAsErrors = providers.gradleProperty("warningsAsErrors").map(String::toBoolean).orElse(true)
     tasks.withType<KotlinCompile>().configureEach {
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(AndroidConfig.JavaVersion.toString()))
             // freeCompilerArgs += "-opt-in=kotlin.RequiresOptIn"
             // freeCompilerArgs += "-Xcontext-receivers"
-            // Treat all Kotlin warnings as errors (disabled by default)
-            // Override by setting warningsAsErrors=true in your ~/.gradle/gradle.properties
-            // val warningsAsErrors: String? by project
-            // allWarningsAsErrors = warningsAsErrors.toBoolean()
+            allWarningsAsErrors.set(warningsAsErrors)
         }
     }
     dependencies {

@@ -1,6 +1,5 @@
 package yokai.data.manga
 
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import yokai.data.DatabaseHandler
 import yokai.domain.manga.ExcludedScanlatorsRepository

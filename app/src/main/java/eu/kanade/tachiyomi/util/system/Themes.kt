@@ -1,13 +1,10 @@
 package eu.kanade.tachiyomi.util.system
 
-import androidx.annotation.StringRes
 import androidx.annotation.StyleRes
 import androidx.appcompat.app.AppCompatDelegate
 import dev.icerock.moko.resources.StringResource
 import eu.kanade.tachiyomi.R
 import yokai.i18n.MR
-import yokai.util.lang.getString
-import dev.icerock.moko.resources.compose.stringResource
 
 @Suppress("unused")
 enum class Themes(@StyleRes val styleRes: Int, val nightMode: Int, val nameRes: StringResource, altNameRes: StringResource? = null) {

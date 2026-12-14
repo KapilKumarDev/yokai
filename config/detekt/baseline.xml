@@ -1,0 +1,560 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ConstructorParameterNaming:KavitaModels.kt:SeriesDto$val thumbnail_url: String? = ""</ID>
+    <ID>ConstructorParameterNaming:PageLayout.kt:PageLayout$private val _fullStringRes: StringResource? = null</ID>
+    <ID>CyclomaticComplexMethod:AppUpdateChecker.kt:AppUpdateChecker$suspend fun checkForUpdate: AppUpdateResult</ID>
+    <ID>CyclomaticComplexMethod:Badge.kt:@Composable fun Badge</ID>
+    <ID>CyclomaticComplexMethod:BrowseSourceController.kt:BrowseSourceController$fun searchWithGenre</ID>
+    <ID>CyclomaticComplexMethod:BrowseSourceController.kt:BrowseSourceController$private fun showFilters</ID>
+    <ID>CyclomaticComplexMethod:BrowseSourcePresenter.kt:BrowseSourcePresenter$private fun FilterList.toItems: List&lt;IFlexible&lt;*>></ID>
+    <ID>CyclomaticComplexMethod:ChapterFilter.kt:ChapterFilter$fun &lt;T : Chapter> filterChapters: List&lt;T></ID>
+    <ID>CyclomaticComplexMethod:ChapterHolder.kt:ChapterHolder$fun bind</ID>
+    <ID>CyclomaticComplexMethod:ChapterSourceSync.kt:suspend fun syncChaptersWithSource: Pair&lt;List&lt;Chapter>, List&lt;Chapter>></ID>
+    <ID>CyclomaticComplexMethod:ControllerExtensions.kt:fun &lt;T> Controller.liftAppbarWith</ID>
+    <ID>CyclomaticComplexMethod:ControllerExtensions.kt:fun Controller.scrollViewWith: ((Boolean) -> Unit)</ID>
+    <ID>CyclomaticComplexMethod:CrossFadeChangeHandler.kt:CrossFadeChangeHandler$override fun getAnimator: Animator</ID>
+    <ID>CyclomaticComplexMethod:DeviceUtil.kt:DeviceUtil$fun getCutoutHeight: Number</ID>
+    <ID>CyclomaticComplexMethod:DownloadCache.kt:DownloadCache$private fun renewCache</ID>
+    <ID>CyclomaticComplexMethod:EditMangaDialog.kt:EditMangaDialog$fun onViewCreated</ID>
+    <ID>CyclomaticComplexMethod:ExpandedAppBarLayout.kt:ExpandedAppBarLayout$fun updateAppBarAfterY</ID>
+    <ID>CyclomaticComplexMethod:ExtensionBottomPresenter.kt:ExtensionBottomPresenter$@Synchronized private fun toItems: List&lt;ExtensionItem></ID>
+    <ID>CyclomaticComplexMethod:ExtensionHolder.kt:ExtensionHolder$@Suppress("ResourceType") fun bindButton</ID>
+    <ID>CyclomaticComplexMethod:ExtensionHolder.kt:ExtensionHolder$fun bind</ID>
+    <ID>CyclomaticComplexMethod:ExtensionInstallerJob.kt:ExtensionInstallerJob$override suspend fun doWork: Result</ID>
+    <ID>CyclomaticComplexMethod:ExtensionLoader.kt:ExtensionLoader$private suspend fun loadExtension: LoadResult</ID>
+    <ID>CyclomaticComplexMethod:ExtensionUpdateJob.kt:ExtensionUpdateJob$private fun createUpdateNotification</ID>
+    <ID>CyclomaticComplexMethod:FilterBottomSheet.kt:FilterBottomSheet$fun onCreate</ID>
+    <ID>CyclomaticComplexMethod:FilterBottomSheet.kt:FilterBottomSheet$private fun setFilterPreference</ID>
+    <ID>CyclomaticComplexMethod:FilterBottomSheet.kt:FilterBottomSheet$suspend fun checkForManhwa</ID>
+    <ID>CyclomaticComplexMethod:FilterSerializer.kt:FilterSerializer$fun deserialize</ID>
+    <ID>CyclomaticComplexMethod:FilterTagGroup.kt:FilterTagGroup$private fun toggleButton</ID>
+    <ID>CyclomaticComplexMethod:ImageUtil.kt:ImageUtil$fun autoSetBackground: Drawable</ID>
+    <ID>CyclomaticComplexMethod:JayAppBar.kt:@Composable fun JayExpandedTopAppBar</ID>
+    <ID>CyclomaticComplexMethod:JayAppBar.kt:@Composable fun JayTopAppBar</ID>
+    <ID>CyclomaticComplexMethod:JayAppBarScrollBehavior.kt:SettlingAppBarScrollBehavior$suspend fun settleAppBar: Velocity</ID>
+    <ID>CyclomaticComplexMethod:LibraryBadge.kt:LibraryBadge$fun setUnreadDownload</ID>
+    <ID>CyclomaticComplexMethod:LibraryCategoryAdapter.kt:LibraryCategoryAdapter$override fun onCreateBubbleText: String</ID>
+    <ID>CyclomaticComplexMethod:LibraryController.kt:LibraryController$@SuppressLint("RtlHardcoded", "ClickableViewAccessibility") private fun setUpHopper</ID>
+    <ID>CyclomaticComplexMethod:LibraryController.kt:LibraryController$fun search: Boolean</ID>
+    <ID>CyclomaticComplexMethod:LibraryController.kt:LibraryController$open fun onNextLibraryUpdate</ID>
+    <ID>CyclomaticComplexMethod:LibraryController.kt:LibraryController$open fun showCategories</ID>
+    <ID>CyclomaticComplexMethod:LibraryHeaderHolder.kt:LibraryHeaderHolder$@SuppressLint("SetTextI18n") fun bind</ID>
+    <ID>CyclomaticComplexMethod:LibraryMangaImageTarget.kt:fun Palette.getBestColor: Int?</ID>
+    <ID>CyclomaticComplexMethod:LibraryPresenter.kt:LibraryPresenter$private fun LibraryMap.applySort: LibraryMap</ID>
+    <ID>CyclomaticComplexMethod:LibraryPresenter.kt:LibraryPresenter$private suspend fun LibraryMap.applyFilters: LibraryMap</ID>
+    <ID>CyclomaticComplexMethod:LibraryPresenter.kt:LibraryPresenter$private suspend fun getDynamicLibraryItems: Triple&lt;LibraryMap, List&lt;Category>, List&lt;LibraryItem>></ID>
+    <ID>CyclomaticComplexMethod:LibraryPresenter.kt:LibraryPresenter$private suspend fun matchesCustomFilters: Boolean</ID>
+    <ID>CyclomaticComplexMethod:LibraryPresenter.kt:LibraryPresenter$private suspend fun matchesFilterTracking: Boolean</ID>
+    <ID>CyclomaticComplexMethod:LibraryPresenter.kt:LibraryPresenter$private suspend fun matchesFilters: Boolean</ID>
+    <ID>CyclomaticComplexMethod:LibraryUpdateJob.kt:LibraryUpdateJob$private suspend fun finishUpdates</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$open fun setFloatingToolbar</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$override fun onCreate</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$private fun setupSearchTBMenu</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$protected open fun handleIntentAction: Boolean</ID>
+    <ID>CyclomaticComplexMethod:ManageCategoryDialog.kt:ManageCategoryDialog$private fun onPositiveButtonClick: Boolean</ID>
+    <ID>CyclomaticComplexMethod:Manga.kt:fun Manga.seriesType: Int</ID>
+    <ID>CyclomaticComplexMethod:MangaBackupCreator.kt:MangaBackupCreator$private suspend fun backupManga: BackupManga</ID>
+    <ID>CyclomaticComplexMethod:MangaCoverMetadata.kt:MangaCoverMetadata$fun setRatioAndColors</ID>
+    <ID>CyclomaticComplexMethod:MangaDetailsPresenter.kt:MangaDetailsPresenter$private suspend fun fetchMangaUpdateFromSource</ID>
+    <ID>CyclomaticComplexMethod:MangaDex.kt:MangaDex$private fun getRealLangCode: String</ID>
+    <ID>CyclomaticComplexMethod:MangaExtensions.kt:suspend fun Manga.addOrRemoveToFavorites: Snackbar?</ID>
+    <ID>CyclomaticComplexMethod:MangaHeaderHolder.kt:MangaHeaderHolder$@SuppressLint("SetTextI18n", "StringFormatInvalid") fun bind</ID>
+    <ID>CyclomaticComplexMethod:MangaShortcutManager.kt:MangaShortcutManager$fun updateShortcuts</ID>
+    <ID>CyclomaticComplexMethod:MaterialFastScroll.kt:MaterialFastScroll$override fun onTouchEvent: Boolean</ID>
+    <ID>CyclomaticComplexMethod:MigrationListController.kt:MigrationListController$private suspend fun runMigrations</ID>
+    <ID>CyclomaticComplexMethod:MigrationProcessAdapter.kt:MigrationProcessAdapter.Companion$suspend fun migrateMangaInternal</ID>
+    <ID>CyclomaticComplexMethod:MultiListMatPreference.kt:MultiListMatPreference$@SuppressLint("CheckResult") override fun MaterialAlertDialogBuilder.setListItems</ID>
+    <ID>CyclomaticComplexMethod:NotificationReceiver.kt:NotificationReceiver$override fun onReceive</ID>
+    <ID>CyclomaticComplexMethod:Notifications.kt:Notifications$fun createChannels</ID>
+    <ID>CyclomaticComplexMethod:PagerPageHolder.kt:PagerPageHolder$private fun SubsamplingScaleImageView.landscapeZoom</ID>
+    <ID>CyclomaticComplexMethod:PagerPageHolder.kt:PagerPageHolder$private suspend fun mergeOrSplitPages: BufferedSource</ID>
+    <ID>CyclomaticComplexMethod:PagerPageHolder.kt:PagerPageHolder$private suspend fun setImage</ID>
+    <ID>CyclomaticComplexMethod:PagerViewer.kt:PagerViewer$fun onPageChange</ID>
+    <ID>CyclomaticComplexMethod:PagerViewer.kt:PagerViewer$override fun handleKeyEvent: Boolean</ID>
+    <ID>CyclomaticComplexMethod:PagerViewerAdapter.kt:PagerViewerAdapter$fun setChapters</ID>
+    <ID>CyclomaticComplexMethod:PagerViewerAdapter.kt:PagerViewerAdapter$private fun setJoinedItems</ID>
+    <ID>CyclomaticComplexMethod:PreferenceBackupRestorer.kt:PreferenceBackupRestorer$private fun restorePreferences</ID>
+    <ID>CyclomaticComplexMethod:PreferenceItem.kt:@Composable internal fun PreferenceItem</ID>
+    <ID>CyclomaticComplexMethod:ReaderActivity.kt:ReaderActivity$@SuppressLint("ClickableViewAccessibility") private fun initializeMenu</ID>
+    <ID>CyclomaticComplexMethod:ReaderActivity.kt:ReaderActivity$fun onPageLongTap</ID>
+    <ID>CyclomaticComplexMethod:ReaderActivity.kt:ReaderActivity$fun setChapters</ID>
+    <ID>CyclomaticComplexMethod:ReaderActivity.kt:ReaderActivity$override fun onCreate</ID>
+    <ID>CyclomaticComplexMethod:ReaderActivity.kt:ReaderActivity$private fun onVisibilityChange</ID>
+    <ID>CyclomaticComplexMethod:ReaderActivity.kt:ReaderActivity$private fun setManga</ID>
+    <ID>CyclomaticComplexMethod:ReaderPageImageView.kt:ReaderPageImageView$private fun setNonAnimatedImage</ID>
+    <ID>CyclomaticComplexMethod:ReaderViewModel.kt:ReaderViewModel$suspend fun loadChapterURL</ID>
+    <ID>CyclomaticComplexMethod:RecentMangaHolder.kt:RecentMangaHolder$@SuppressLint("ClickableViewAccessibility") fun bind</ID>
+    <ID>CyclomaticComplexMethod:RecentMangaHolder.kt:RecentMangaHolder$@SuppressLint("ClickableViewAccessibility") private fun RecentSubChapterItemBinding.configureView</ID>
+    <ID>CyclomaticComplexMethod:RecentsController.kt:RecentsController$fun showLists</ID>
+    <ID>CyclomaticComplexMethod:RecentsController.kt:RecentsController$override fun onViewCreated</ID>
+    <ID>CyclomaticComplexMethod:RecentsPresenter.kt:RecentsPresenter$private suspend fun runRecents</ID>
+    <ID>CyclomaticComplexMethod:SearchActivity.kt:SearchActivity$override fun handleIntentAction: Boolean</ID>
+    <ID>CyclomaticComplexMethod:SetCategoriesSheet.kt:SetCategoriesSheet$private fun setCategoriesButtons</ID>
+    <ID>CyclomaticComplexMethod:SettingsAdvancedLegacyController.kt:SettingsAdvancedLegacyController$@SuppressLint("BatteryLife") override fun setupPreferenceScreen</ID>
+    <ID>CyclomaticComplexMethod:SettingsGeneralController.kt:SettingsGeneralController$override fun setupPreferenceScreen</ID>
+    <ID>CyclomaticComplexMethod:StatsDetailsController.kt:StatsDetailsController$fun onItemClicked</ID>
+    <ID>CyclomaticComplexMethod:StatsDetailsPresenter.kt:StatsDetailsPresenter$fun getStatisticData</ID>
+    <ID>CyclomaticComplexMethod:ThemeStep.kt:ThemeStep$@Composable override fun Content</ID>
+    <ID>CyclomaticComplexMethod:TrackHolder.kt:TrackHolder$@SuppressLint("SetTextI18n") fun bind</ID>
+    <ID>CyclomaticComplexMethod:TriStateListDialog.kt:@Composable fun &lt;T> TriStateListDialog</ID>
+    <ID>CyclomaticComplexMethod:TriStateListPreference.kt:TriStateListPreference$@SuppressLint("CheckResult") override fun MaterialAlertDialogBuilder.setListItems</ID>
+    <ID>CyclomaticComplexMethod:Version.kt:Version.Companion$fun parse: Version</ID>
+    <ID>CyclomaticComplexMethod:VerticalFastScroller.kt:@Composable fun VerticalFastScroller</ID>
+    <ID>CyclomaticComplexMethod:VerticalFastScroller.kt:@Composable fun VerticalGridFastScroller</ID>
+    <ID>CyclomaticComplexMethod:WebViewScreenContent.kt:@Composable fun WebViewScreenContent</ID>
+    <ID>CyclomaticComplexMethod:WebtoonRecyclerView.kt:WebtoonRecyclerView.Detector$override fun onTouchEvent: Boolean</ID>
+    <ID>CyclomaticComplexMethod:WebtoonViewer.kt:WebtoonViewer$override fun handleKeyEvent: Boolean</ID>
+    <ID>EmptyElseBlock:VertPaddingDecoration.kt:VertPaddingDecoration$if (itemPosition == RecyclerView.NO_POSITION) return</ID>
+    <ID>EmptyKotlinFile:AdvancedSettingsDialogs.kt:yokai.presentation.settings.screen.advanced.AdvancedSettingsDialogs.kt</ID>
+    <ID>ExplicitItLambdaMultipleParameters:LibraryCategoryAdapter.kt:LibraryCategoryAdapter${ index, it -> if (it is LibraryHeaderItem) { index } else { null } }</ID>
+    <ID>ExplicitItLambdaMultipleParameters:LibraryCategoryAdapter.kt:LibraryCategoryAdapter${ index, it -> if (it is LibraryMangaItem &amp;&amp; it.manga.manga.id == manga.id) { index } else { null } }</ID>
+    <ID>ForEachOnRange:PagerViewerAdapter.kt:PagerViewerAdapter$fullPageBeforeIndex until items.size</ID>
+    <ID>ForEachOnRange:RecentMangaAdapter.kt:RecentMangaAdapter$0 until itemCount</ID>
+    <ID>ForEachOnRange:RollingUniFileLogWriter.kt:RollingUniFileLogWriter$(0..&lt;(maxRolledLogFiles - 1)).reversed()</ID>
+    <ID>ForEachOnRange:UpdatesWidget.kt:0 until rowCount</ID>
+    <ID>FunctionNaming:ComicInfo.kt:fun Char.isValidXML1_0</ID>
+    <ID>FunctionNaming:ComicInfo.kt:fun String.stripNonValidXML1_0Characters</ID>
+    <ID>FunctionNaming:HttpPageLoader.kt:HttpPageLoader$private suspend fun _loadPage</ID>
+    <ID>FunctionNaming:Requests.kt:fun DELETE: Request</ID>
+    <ID>FunctionNaming:Requests.kt:fun GET: Request</ID>
+    <ID>FunctionNaming:Requests.kt:fun POST: Request</ID>
+    <ID>FunctionNaming:Requests.kt:fun PUT: Request</ID>
+    <ID>FunctionParameterNaming:MangaChapter.kt:MangaChapter.Companion$_mangaId: Long</ID>
+    <ID>FunctionParameterNaming:ShikimoriApi.kt:ShikimoriApi$user_id: String</ID>
+    <ID>FunctionParameterNaming:ViewerNavigation.kt:ViewerNavigation.NavigationRegion$LTR: Boolean</ID>
+    <ID>FunctionParameterNaming:WebViewInterceptor.kt:_name: String</ID>
+    <ID>FunctionParameterNaming:WebViewInterceptor.kt:_value: String</ID>
+    <ID>LargeClass:BrowseSourceController.kt:BrowseSourceController : BaseCoroutineControllerOnItemClickListenerOnItemLongClickListenerFloatingSearchInterfaceEndlessScrollListener</ID>
+    <ID>LargeClass:ImageUtil.kt:ImageUtil</ID>
+    <ID>LargeClass:LibraryController.kt:LibraryController : BaseCoroutineControllerCallbackOnItemClickListenerOnItemLongClickListenerOnItemMoveListenerLibraryListenerBottomSheetControllerRootSearchInterfaceFloatingSearchInterface</ID>
+    <ID>LargeClass:LibraryPresenter.kt:LibraryPresenter : BaseCoroutinePresenter</ID>
+    <ID>LargeClass:MainActivity.kt:MainActivity : BaseActivity</ID>
+    <ID>LargeClass:MangaDetailsController.kt:MangaDetailsController : BaseCoroutineControllerOnItemClickListenerOnItemLongClickListenerCallbackMangaDetailsInterfaceSmallToolbarInterfaceHingeSupportedControllerOnItemMoveListener</ID>
+    <ID>LargeClass:MangaDetailsPresenter.kt:MangaDetailsPresenter : BaseCoroutinePresenterListener</ID>
+    <ID>LargeClass:MangaHeaderHolder.kt:MangaHeaderHolder : BaseFlexibleViewHolder</ID>
+    <ID>LargeClass:PagerPageHolder.kt:PagerPageHolder : ReaderPageImageViewPositionableView</ID>
+    <ID>LargeClass:ReaderActivity.kt:ReaderActivity : BaseActivity</ID>
+    <ID>LargeClass:ReaderViewModel.kt:ReaderViewModel : ViewModel</ID>
+    <ID>LargeClass:RecentsController.kt:RecentsController : BaseCoroutineControllerRecentsInterfaceOnItemClickListenerOnItemLongClickListenerOnItemMoveListenerEndlessScrollListenerTabbedInterfaceRootSearchInterfaceFloatingSearchInterfaceBottomSheetController</ID>
+    <ID>LargeClass:StatsDetailsController.kt:StatsDetailsController : BaseCoroutineControllerSmallToolbarInterfaceStatDetailsHeaderListener</ID>
+    <ID>LongMethod:AboutScreen.kt:AboutScreen$@Composable override fun Content</ID>
+    <ID>LongMethod:App.kt:App$@SuppressLint("LaunchActivityFromNotification") override fun onCreate</ID>
+    <ID>LongMethod:AppBar.kt:@Composable fun AppBarActions</ID>
+    <ID>LongMethod:AppModule.kt:fun appModule</ID>
+    <ID>LongMethod:BrowseController.kt:BrowseController$override fun onViewCreated</ID>
+    <ID>LongMethod:BrowseSourceController.kt:BrowseSourceController$private fun showFilters</ID>
+    <ID>LongMethod:ChapterSourceSync.kt:suspend fun syncChaptersWithSource: Pair&lt;List&lt;Chapter>, List&lt;Chapter>></ID>
+    <ID>LongMethod:ChapterTransition.kt:@Composable private fun ChapterText</ID>
+    <ID>LongMethod:ChaptersSortBottomSheet.kt:ChaptersSortBottomSheet$private fun initGeneralPreferences</ID>
+    <ID>LongMethod:ControllerExtensions.kt:&lt;no name provided>$override fun onChangeStart</ID>
+    <ID>LongMethod:ControllerExtensions.kt:fun &lt;T> Controller.liftAppbarWith</ID>
+    <ID>LongMethod:ControllerExtensions.kt:fun Controller.scrollViewWith: ((Boolean) -> Unit)</ID>
+    <ID>LongMethod:CrossFadeChangeHandler.kt:CrossFadeChangeHandler$override fun getAnimator: Animator</ID>
+    <ID>LongMethod:DownloadButton.kt:DownloadButton$fun setDownloadStatus</ID>
+    <ID>LongMethod:Downloader.kt:Downloader$private suspend fun downloadChapter</ID>
+    <ID>LongMethod:EditMangaDialog.kt:EditMangaDialog$fun onViewCreated</ID>
+    <ID>LongMethod:EditMangaDialog.kt:EditMangaDialog$private fun setGenreTags</ID>
+    <ID>LongMethod:ExpandedAppBarLayout.kt:ExpandedAppBarLayout$fun updateAppBarAfterY</ID>
+    <ID>LongMethod:ExtensionBottomPresenter.kt:ExtensionBottomPresenter$@Synchronized private fun toItems: List&lt;ExtensionItem></ID>
+    <ID>LongMethod:ExtensionDetailsController.kt:ExtensionDetailsController$private fun addPreferencesForSource</ID>
+    <ID>LongMethod:ExtensionHolder.kt:ExtensionHolder$fun bind</ID>
+    <ID>LongMethod:ExtensionInstallerJob.kt:ExtensionInstallerJob$override suspend fun doWork: Result</ID>
+    <ID>LongMethod:ExtensionLoader.kt:ExtensionLoader$private suspend fun loadExtension: LoadResult</ID>
+    <ID>LongMethod:ExtensionRepoScreen.kt:ExtensionRepoScreen$@Composable override fun Content</ID>
+    <ID>LongMethod:ExtensionUpdateJob.kt:ExtensionUpdateJob$private fun createUpdateNotification</ID>
+    <ID>LongMethod:FilterBottomSheet.kt:FilterBottomSheet$fun onCreate</ID>
+    <ID>LongMethod:FilterBottomSheet.kt:FilterBottomSheet$suspend fun checkForManhwa</ID>
+    <ID>LongMethod:FullCoverDialog.kt:FullCoverDialog$private fun animateBack</ID>
+    <ID>LongMethod:ImageUtil.kt:ImageUtil$fun autoSetBackground: Drawable</ID>
+    <ID>LongMethod:InfoScreen.kt:@Composable fun InfoScreen</ID>
+    <ID>LongMethod:JayAppBar.kt:@Composable fun JayExpandedTopAppBar</ID>
+    <ID>LongMethod:JayAppBar.kt:@Composable fun JayTopAppBar</ID>
+    <ID>LongMethod:JayAppBarScrollBehavior.kt:SettlingAppBarScrollBehavior$suspend fun settleAppBar: Velocity</ID>
+    <ID>LongMethod:LibraryBadge.kt:LibraryBadge$fun setUnreadDownload</ID>
+    <ID>LongMethod:LibraryCategoryAdapter.kt:LibraryCategoryAdapter$override fun onCreateBubbleText: String</ID>
+    <ID>LongMethod:LibraryController.kt:LibraryController$@SuppressLint("ClickableViewAccessibility") override fun onViewCreated</ID>
+    <ID>LongMethod:LibraryController.kt:LibraryController$@SuppressLint("RtlHardcoded", "ClickableViewAccessibility") private fun setUpHopper</ID>
+    <ID>LongMethod:LibraryController.kt:LibraryController$open fun onNextLibraryUpdate</ID>
+    <ID>LongMethod:LibraryController.kt:LibraryController$override fun onActionItemClicked: Boolean</ID>
+    <ID>LongMethod:LibraryGestureDetector.kt:LibraryGestureDetector$@SuppressLint("RtlHardcoded") override fun onFling: Boolean</ID>
+    <ID>LongMethod:LibraryHeaderHolder.kt:LibraryHeaderHolder$@SuppressLint("SetTextI18n") fun bind</ID>
+    <ID>LongMethod:LibraryPresenter.kt:LibraryPresenter$private fun LibraryMap.applySort: LibraryMap</ID>
+    <ID>LongMethod:LibraryPresenter.kt:LibraryPresenter$private fun getLibraryItems: Triple&lt;LibraryMap, List&lt;Category>, List&lt;LibraryItem>></ID>
+    <ID>LongMethod:LibraryPresenter.kt:LibraryPresenter$private suspend fun LibraryMap.applyFilters: LibraryMap</ID>
+    <ID>LongMethod:LibraryPresenter.kt:LibraryPresenter$private suspend fun getDynamicLibraryItems: Triple&lt;LibraryMap, List&lt;Category>, List&lt;LibraryItem>></ID>
+    <ID>LongMethod:LibraryUpdateNotifier.kt:LibraryUpdateNotifier$@OptIn(DelicateCoroutinesApi::class) fun showResultNotification</ID>
+    <ID>LongMethod:MainActivity.kt:MainActivity$open fun setFloatingToolbar</ID>
+    <ID>LongMethod:MainActivity.kt:MainActivity$override fun onCreate</ID>
+    <ID>LongMethod:MainActivity.kt:MainActivity$protected open fun handleIntentAction: Boolean</ID>
+    <ID>LongMethod:MangaDetailsPresenter.kt:MangaDetailsPresenter$fun updateManga</ID>
+    <ID>LongMethod:MangaDetailsPresenter.kt:MangaDetailsPresenter$private suspend fun fetchMangaUpdateFromSource</ID>
+    <ID>LongMethod:MangaExtensions.kt:private suspend fun showAddDuplicateDialog</ID>
+    <ID>LongMethod:MangaExtensions.kt:suspend fun Manga.addOrRemoveToFavorites: Snackbar?</ID>
+    <ID>LongMethod:MangaHeaderHolder.kt:MangaHeaderHolder$@SuppressLint("SetTextI18n", "StringFormatInvalid") fun bind</ID>
+    <ID>LongMethod:MangaHeaderHolder.kt:MangaHeaderHolder$private fun setGenreTags</ID>
+    <ID>LongMethod:MangaShortcutManager.kt:MangaShortcutManager$fun updateShortcuts</ID>
+    <ID>LongMethod:MaterialFastScroll.kt:MaterialFastScroll$override fun onTouchEvent: Boolean</ID>
+    <ID>LongMethod:MigrationListController.kt:MigrationListController$private suspend fun runMigrations</ID>
+    <ID>LongMethod:MigrationProcessAdapter.kt:MigrationProcessAdapter.Companion$suspend fun migrateMangaInternal</ID>
+    <ID>LongMethod:MultiListMatPreference.kt:MultiListMatPreference$@SuppressLint("CheckResult") override fun MaterialAlertDialogBuilder.setListItems</ID>
+    <ID>LongMethod:Notifications.kt:Notifications$fun createChannels</ID>
+    <ID>LongMethod:PagerPageHolder.kt:PagerPageHolder$private suspend fun mergeOrSplitPages: BufferedSource</ID>
+    <ID>LongMethod:PagerPageHolder.kt:PagerPageHolder$private suspend fun setImage</ID>
+    <ID>LongMethod:PagerViewerAdapter.kt:PagerViewerAdapter$private fun setJoinedItems</ID>
+    <ID>LongMethod:PermissionStep.kt:PermissionStep$@Composable override fun Content</ID>
+    <ID>LongMethod:PreferenceItem.kt:@Composable internal fun PreferenceItem</ID>
+    <ID>LongMethod:ReaderActivity.kt:ReaderActivity$@SuppressLint("ClickableViewAccessibility") private fun initializeMenu</ID>
+    <ID>LongMethod:ReaderActivity.kt:ReaderActivity$fun onPageLongTap</ID>
+    <ID>LongMethod:ReaderActivity.kt:ReaderActivity$override fun onCreate</ID>
+    <ID>LongMethod:ReaderActivity.kt:ReaderActivity$private fun setManga</ID>
+    <ID>LongMethod:ReaderChapterSheet.kt:ReaderChapterSheet$fun setup</ID>
+    <ID>LongMethod:ReaderChapterSheet.kt:ReaderChapterSheet.&lt;no name provided>$override fun onStateChanged</ID>
+    <ID>LongMethod:ReaderFilterView.kt:ReaderFilterView$override fun initGeneralPreferences</ID>
+    <ID>LongMethod:ReaderPageImageView.kt:ReaderPageImageView$private fun setNonAnimatedImage</ID>
+    <ID>LongMethod:ReaderViewModel.kt:ReaderViewModel$suspend fun loadChapterURL</ID>
+    <ID>LongMethod:RecentMangaHolder.kt:RecentMangaHolder$@SuppressLint("ClickableViewAccessibility") fun bind</ID>
+    <ID>LongMethod:RecentMangaHolder.kt:RecentMangaHolder$@SuppressLint("ClickableViewAccessibility") private fun RecentSubChapterItemBinding.configureView</ID>
+    <ID>LongMethod:RecentsController.kt:RecentsController$override fun onViewCreated</ID>
+    <ID>LongMethod:RecentsController.kt:RecentsController.&lt;no name provided>$override fun onStateChanged</ID>
+    <ID>LongMethod:RecentsPresenter.kt:RecentsPresenter$private suspend fun runRecents</ID>
+    <ID>LongMethod:Scaffold.kt:@Composable fun YokaiScaffold</ID>
+    <ID>LongMethod:SearchActivity.kt:SearchActivity$override fun handleIntentAction: Boolean</ID>
+    <ID>LongMethod:SettingsAdvancedLegacyController.kt:SettingsAdvancedLegacyController$@SuppressLint("BatteryLife") override fun setupPreferenceScreen</ID>
+    <ID>LongMethod:SettingsAppearanceController.kt:SettingsAppearanceController$@SuppressLint("NotifyDataSetChanged") override fun setupPreferenceScreen</ID>
+    <ID>LongMethod:SettingsBrowseController.kt:SettingsBrowseController$override fun setupPreferenceScreen</ID>
+    <ID>LongMethod:SettingsDataLegacyController.kt:SettingsDataLegacyController$override fun setupPreferenceScreen</ID>
+    <ID>LongMethod:SettingsDataScreen.kt:SettingsDataScreen$@Composable private fun getBackupAndRestoreGroup: Preference.PreferenceGroup</ID>
+    <ID>LongMethod:SettingsDataScreen.kt:SettingsDataScreen$@Composable private fun getDataGroup: Preference.PreferenceGroup</ID>
+    <ID>LongMethod:SettingsDownloadController.kt:SettingsDownloadController$override fun setupPreferenceScreen</ID>
+    <ID>LongMethod:SettingsGeneralController.kt:SettingsGeneralController$override fun setupPreferenceScreen</ID>
+    <ID>LongMethod:SettingsLibraryController.kt:SettingsLibraryController$override fun setupPreferenceScreen</ID>
+    <ID>LongMethod:SettingsMainController.kt:SettingsMainController$override fun setupPreferenceScreen</ID>
+    <ID>LongMethod:SettingsReaderController.kt:SettingsReaderController$override fun setupPreferenceScreen</ID>
+    <ID>LongMethod:SettingsTrackingController.kt:SettingsTrackingController$override fun setupPreferenceScreen</ID>
+    <ID>LongMethod:StatsDetailsChartLayout.kt:StatsDetailsChartLayout$private fun setupBarChart</ID>
+    <ID>LongMethod:StatsDetailsController.kt:StatsDetailsController$fun onItemClicked</ID>
+    <ID>LongMethod:StatsDetailsController.kt:StatsDetailsController$override fun onViewCreated</ID>
+    <ID>LongMethod:ThemeItem.kt:@Composable fun ThemePreviewItem</ID>
+    <ID>LongMethod:ThemeStep.kt:ThemeStep$@Composable override fun Content</ID>
+    <ID>LongMethod:TrackHolder.kt:TrackHolder$@SuppressLint("SetTextI18n") fun bind</ID>
+    <ID>LongMethod:TriStateListDialog.kt:@Composable fun &lt;T> TriStateListDialog</ID>
+    <ID>LongMethod:TriStateListPreference.kt:TriStateListPreference$@SuppressLint("CheckResult") override fun MaterialAlertDialogBuilder.setListItems</ID>
+    <ID>LongMethod:VerticalFastScroller.kt:@Composable fun VerticalFastScroller</ID>
+    <ID>LongMethod:VerticalFastScroller.kt:@Composable fun VerticalGridFastScroller</ID>
+    <ID>LongMethod:WebViewScreenContent.kt:@Composable fun WebViewScreenContent</ID>
+    <ID>LongMethod:WebtoonRecyclerView.kt:WebtoonRecyclerView.Detector$override fun onTouchEvent: Boolean</ID>
+    <ID>LoopWithTooManyJumpStatements:BrowseSourceController.kt:BrowseSourceController$for</ID>
+    <ID>LoopWithTooManyJumpStatements:DownloadStore.kt:DownloadStore$for</ID>
+    <ID>LoopWithTooManyJumpStatements:ImageUtil.kt:ImageUtil$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Kavita.kt:Kavita$for</ID>
+    <ID>LoopWithTooManyJumpStatements:MigrationListController.kt:MigrationListController$for</ID>
+    <ID>MatchingDeclarationName:AboutDialogs.kt:NewUpdateData : Serializable</ID>
+    <ID>MatchingDeclarationName:CommonMangaItem.kt:CommonMangaItemDefaults</ID>
+    <ID>MatchingDeclarationName:PreferenceDSL.kt:DSL</ID>
+    <ID>MatchingDeclarationName:WebViewScreenContent.kt:WebViewWindow</ID>
+    <ID>MayBeConstant:MangaCover.kt:MangaCoverRatio$val BOOK = 2f / 3f</ID>
+    <ID>MayBeConstant:MangaCover.kt:MangaCoverRatio$val SQUARE = 1f / 1f</ID>
+    <ID>MayBeConstant:MigratingManga.kt:MigrationStatus.Companion$val MANGA_FOUND = 1</ID>
+    <ID>MayBeConstant:MigratingManga.kt:MigrationStatus.Companion$val MANGA_NOT_FOUND = 2</ID>
+    <ID>MayBeConstant:MigratingManga.kt:MigrationStatus.Companion$val RUNNUNG = 0</ID>
+    <ID>NestedBlockDepth:BrowseSourceController.kt:BrowseSourceController$fun searchWithGenre</ID>
+    <ID>NestedBlockDepth:BrowseSourcePresenter.kt:BrowseSourcePresenter$override fun onCreate</ID>
+    <ID>NestedBlockDepth:ControllerExtensions.kt:fun Controller.scrollViewWith: ((Boolean) -> Unit)</ID>
+    <ID>NestedBlockDepth:DownloadBottomSheet.kt:DownloadBottomSheet$override fun onMenuItemClick</ID>
+    <ID>NestedBlockDepth:ImageUtil.kt:ImageUtil$fun autoSetBackground: Drawable</ID>
+    <ID>NestedBlockDepth:LibraryPresenter.kt:LibraryPresenter$private suspend fun matchesFilterTracking: Boolean</ID>
+    <ID>NestedBlockDepth:LibraryUpdateJob.kt:LibraryUpdateJob$private fun writeErrorFile: File</ID>
+    <ID>NestedBlockDepth:MigrationProcessAdapter.kt:MigrationProcessAdapter.Companion$suspend fun migrateMangaInternal</ID>
+    <ID>NestedBlockDepth:PagerViewerAdapter.kt:PagerViewerAdapter$private fun setJoinedItems</ID>
+    <ID>NestedBlockDepth:SearchActivity.kt:SearchActivity$override fun handleIntentAction: Boolean</ID>
+    <ID>NestedBlockDepth:StatsDetailsChartLayout.kt:StatsDetailsChartLayout$private fun setupBarChart</ID>
+    <ID>PrintStackTrace:RollingUniFileLogWriter.kt:RollingUniFileLogWriter$e</ID>
+    <ID>RedundantConstructorKeyword:CustomDialogTitle.kt:CustomDialogTitle</ID>
+    <ID>RedundantConstructorKeyword:MaterialSpinnerView.kt:MaterialSpinnerView</ID>
+    <ID>RedundantConstructorKeyword:MenuSheetItemView.kt:MenuSheetItemView</ID>
+    <ID>RedundantConstructorKeyword:SortTextView.kt:SortTextView</ID>
+    <ID>RedundantConstructorKeyword:TriStateCheckBox.kt:TriStateCheckBox</ID>
+    <ID>SerialVersionUIDInSerializableClass:AboutDialogs.kt:NewUpdateData : Serializable</ID>
+    <ID>SerialVersionUIDInSerializableClass:Manga.kt:Manga : Serializable</ID>
+    <ID>StringShouldBeRawString:AlertDialogs.kt:message += "\n\n${stringResource(MR.strings.restore_missing_sources)}\n${ results.missingSources.joinToString( "\n", ) { "- $it" } }"</ID>
+    <ID>StringShouldBeRawString:AlertDialogs.kt:message += "\n\n${stringResource(MR.strings.restore_missing_trackers)}\n${ results.missingTrackers.joinToString( "\n", ) { "- $it" } }"</ID>
+    <ID>StringShouldBeRawString:CrashLogUtil.kt:CrashLogUtil$"Extension Name: ${installedExtension.name}\n" + "Installed Version: ${installedExtension.versionName}\n" + "Available Version: ${availableExtension?.versionName ?: "N/A"}\n" + "Obsolete: ${installedExtension.isObsolete}\n"</ID>
+    <ID>StringShouldBeRawString:MangaPlus.kt:MangaPlus$"https:\\/\\/mangaplus\\.shueisha\\.co\\.jp\\/drm\\/title\\/\\d*"</ID>
+    <ID>StringShouldBeRawString:SettingsDataLegacyController.kt:SettingsDataLegacyController$message += "\n\n${activity.getString(MR.strings.restore_missing_sources)}\n${ results.missingSources.joinToString( "\n", ) { "- $it" } }"</ID>
+    <ID>StringShouldBeRawString:SettingsDataLegacyController.kt:SettingsDataLegacyController$message += "\n\n${activity.getString(MR.strings.restore_missing_trackers)}\n${ results.missingTrackers.joinToString( "\n", ) { "- $it" } }"</ID>
+    <ID>SwallowedException:ALManga.kt:ALManga$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:AndroidPreference.kt:AndroidPreference$e: ClassCastException</ID>
+    <ID>SwallowedException:AndroidPreference.kt:AndroidPreference.Object$e: Exception</ID>
+    <ID>SwallowedException:Anilist.kt:Anilist$e: ClassCastException</ID>
+    <ID>SwallowedException:App.kt:App$e: Exception</ID>
+    <ID>SwallowedException:AppUpdateChecker.kt:AppUpdateChecker$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:BackupCreator.kt:BackupCreator$e: BackupException.Empty</ID>
+    <ID>SwallowedException:BackupRestorer.kt:BackupRestorer$e: Exception</ID>
+    <ID>SwallowedException:Bangumi.kt:Bangumi$e: Exception</ID>
+    <ID>SwallowedException:BrowseSourcePresenter.kt:BrowseSourcePresenter$e: Exception</ID>
+    <ID>SwallowedException:ChapterCache.kt:ChapterCache$e: IOException</ID>
+    <ID>SwallowedException:ContextExtensions.kt:e: PackageManager.NameNotFoundException</ID>
+    <ID>SwallowedException:CrashLogUtil.kt:CrashLogUtil$e: IOException</ID>
+    <ID>SwallowedException:CreateCustomManga.kt:CreateCustomManga$exc: SaveCustomMangaException</ID>
+    <ID>SwallowedException:CrossFadeChangeHandler.kt:CrossFadeChangeHandler$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:CustomMangaManager.kt:CustomMangaManager$e: Exception</ID>
+    <ID>SwallowedException:CustomMangaManager.kt:CustomMangaManager$e: NullPointerException</ID>
+    <ID>SwallowedException:DarwinPreference.kt:DarwinPreference$e: ClassCastException</ID>
+    <ID>SwallowedException:DarwinPreference.kt:DarwinPreference.Object$e: Exception</ID>
+    <ID>SwallowedException:DeviceUtil.kt:DeviceUtil$e: Exception</ID>
+    <ID>SwallowedException:DownloadPendingDeleter.kt:DownloadPendingDeleter$e: Exception</ID>
+    <ID>SwallowedException:DownloadProvider.kt:DownloadProvider$e: NullPointerException</ID>
+    <ID>SwallowedException:DownloadStore.kt:DownloadStore$e: Exception</ID>
+    <ID>SwallowedException:Downloader.kt:Downloader$e: Throwable</ID>
+    <ID>SwallowedException:ExtensionLoader.kt:ExtensionLoader$e: java.lang.Exception</ID>
+    <ID>SwallowedException:ExtensionLoader.kt:ExtensionLoader$error: PackageManager.NameNotFoundException</ID>
+    <ID>SwallowedException:ExtensionManager.kt:ExtensionManager$e: Exception</ID>
+    <ID>SwallowedException:ExtensionUpdateJob.kt:ExtensionUpdateJob$e: Exception</ID>
+    <ID>SwallowedException:ExtensionViewUtils.kt:e: PackageManager.NameNotFoundException</ID>
+    <ID>SwallowedException:GlobalSearchController.kt:GlobalSearchController$e: Exception</ID>
+    <ID>SwallowedException:GlobalSearchPresenter.kt:GlobalSearchPresenter$error: Exception</ID>
+    <ID>SwallowedException:HttpSource.kt:HttpSource$e: URISyntaxException</ID>
+    <ID>SwallowedException:ImageUtil.kt:ImageUtil$e: Exception</ID>
+    <ID>SwallowedException:IntentExtensions.kt:npe: NullPointerException</ID>
+    <ID>SwallowedException:Kavita.kt:Kavita$e: Exception</ID>
+    <ID>SwallowedException:KavitaApi.kt:KavitaApi$e: SocketTimeoutException</ID>
+    <ID>SwallowedException:Kitsu.kt:Kitsu$e: Exception</ID>
+    <ID>SwallowedException:Komga.kt:Komga$e: Exception</ID>
+    <ID>SwallowedException:LibrarySort.kt:LibrarySort.Companion$e: Exception</ID>
+    <ID>SwallowedException:LibraryUpdateJob.kt:LibraryUpdateJob$e: Exception</ID>
+    <ID>SwallowedException:MainActivity.kt:MainActivity$e: Exception</ID>
+    <ID>SwallowedException:MangaDetailsController.kt:MangaDetailsController$e: Exception</ID>
+    <ID>SwallowedException:MangaDetailsPresenter.kt:MangaDetailsPresenter$e: Exception</ID>
+    <ID>SwallowedException:MangaHeaderHolder.kt:MangaHeaderHolder$e: Exception</ID>
+    <ID>SwallowedException:MangaUpdates.kt:MangaUpdates$e: Exception</ID>
+    <ID>SwallowedException:MangaUpdatesApi.kt:MangaUpdatesApi$e: Exception</ID>
+    <ID>SwallowedException:MenuSheetItemView.kt:MenuSheetItemView$e: Exception</ID>
+    <ID>SwallowedException:MigrationListController.kt:MigrationListController$e: CancellationException</ID>
+    <ID>SwallowedException:MigrationListController.kt:MigrationListController$e: Exception</ID>
+    <ID>SwallowedException:MyAnimeList.kt:MyAnimeList$e: Exception</ID>
+    <ID>SwallowedException:MyAnimeListApi.kt:MyAnimeListApi$e: Exception</ID>
+    <ID>SwallowedException:Pager.kt:Pager$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:PagerPageHolder.kt:PagerPageHolder$e: Exception</ID>
+    <ID>SwallowedException:PreferenceStore.kt:e: IllegalArgumentException</ID>
+    <ID>SwallowedException:ReaderViewModel.kt:ReaderViewModel$e: Exception</ID>
+    <ID>SwallowedException:SavedSearchExtensions.kt:e: Exception</ID>
+    <ID>SwallowedException:SettingsDataLegacyController.kt:SettingsDataLegacyController$e: ActivityNotFoundException</ID>
+    <ID>SwallowedException:SettingsDataScreen.kt:SettingsDataScreen$e: ActivityNotFoundException</ID>
+    <ID>SwallowedException:SettingsSearchHelper.kt:SettingsSearchHelper$e: Throwable</ID>
+    <ID>SwallowedException:Shikimori.kt:Shikimori$e: Exception</ID>
+    <ID>SwallowedException:StorageStep.kt:StorageStep$e: ActivityNotFoundException</ID>
+    <ID>SwallowedException:StringExtensions.kt:e: URISyntaxException</ID>
+    <ID>SwallowedException:Suwayomi.kt:Suwayomi$e: Exception</ID>
+    <ID>SwallowedException:ThemeUtil.kt:e: Exception</ID>
+    <ID>SwallowedException:TrackingBottomSheet.kt:TrackingBottomSheet$e: Exception</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:OkHttpExtensions.kt:Exception()</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:ShizukuInstaller.kt:ShizukuInstaller$IllegalStateException()</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:VerticalFastScroller.kt:DynamicGridCells$IllegalStateException()</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:VerticalFastScroller.kt:IllegalStateException()</ID>
+    <ID>ThrowsCount:AnilistInterceptor.kt:AnilistInterceptor$override fun intercept: Response</ID>
+    <ID>ThrowsCount:BackupCreator.kt:BackupCreator$suspend fun createBackup: String</ID>
+    <ID>ThrowsCount:KavitaApi.kt:KavitaApi$fun getNewToken: String?</ID>
+    <ID>ThrowsCount:MangaDetailsPresenter.kt:MangaDetailsPresenter$private suspend fun fetchMangaUpdateFromSource</ID>
+    <ID>ThrowsCount:MangaDex.kt:MangaDex$override suspend fun fetchMangaFromChapterUrl: Triple&lt;SChapter, SManga, List&lt;SChapter>>?</ID>
+    <ID>ThrowsCount:MigrationListController.kt:MigrationListController$private suspend fun runMigrations</ID>
+    <ID>ThrowsCount:ShizukuInstaller.kt:ShizukuInstaller$override fun processEntry</ID>
+    <ID>ThrowsCount:Version.kt:Version$operator fun compareTo: Int</ID>
+    <ID>ThrowsCount:VerticalFastScroller.kt:@Composable fun VerticalGridFastScroller</ID>
+    <ID>TooGenericExceptionCaught:AboutScreen.kt:AboutScreen$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:AndroidPreference.kt:AndroidPreference.Object$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Anilist.kt:Anilist$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:App.kt:App$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AppDownloadInstallJob.kt:AppDownloadInstallJob$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:AppIcon.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AppUpdateJob.kt:AppUpdateJob$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BackupCreator.kt:BackupCreator$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BackupCreatorJob.kt:BackupCreatorJob$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BackupFileValidator.kt:BackupFileValidator$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BackupRestoreJob.kt:BackupRestoreJob$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BackupRestorer.kt:BackupRestorer$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Bangumi.kt:Bangumi$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BrowseSourcePresenter.kt:BrowseSourcePresenter$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BrowseSourcePresenter.kt:BrowseSourcePresenter$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:CategoryRepositoryImpl.kt:CategoryRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ChapterCache.kt:ChapterCache$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ChapterLoader.kt:ChapterLoader$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ChapterRepositoryImpl.kt:ChapterRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ChapterTrackSync.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ChapterTrackSync.kt:e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:CloudflareInterceptor.kt:CloudflareInterceptor$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ContextExtensions.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ControllerExtensions.kt:e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:CoverCache.kt:CoverCache$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CustomMangaManager.kt:CustomMangaManager$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CustomMangaManager.kt:CustomMangaManager$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:DarwinPreference.kt:DarwinPreference.Object$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DelayedTrackingUpdateJob.kt:DelayedTrackingUpdateJob$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DeviceUtil.kt:DeviceUtil$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DownloadCache.kt:DownloadCache$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:DownloadPendingDeleter.kt:DownloadPendingDeleter$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DownloadProvider.kt:DownloadProvider$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:DownloadStore.kt:DownloadStore$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Downloader.kt:Downloader$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Downloader.kt:Downloader$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:Downloader.kt:Downloader$error: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ExtensionApi.kt:ExtensionApi$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ExtensionInstaller.kt:ExtensionInstaller$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExtensionInstallerJob.kt:ExtensionInstallerJob$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExtensionLoader.kt:ExtensionLoader$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExtensionLoader.kt:ExtensionLoader$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ExtensionManager.kt:ExtensionManager$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExtensionRepoService.kt:ExtensionRepoService$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExtensionUpdateJob.kt:ExtensionUpdateJob$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GlobalExceptionHandler.kt:GlobalExceptionHandler.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GlobalSearchController.kt:GlobalSearchController$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GlobalSearchPresenter.kt:GlobalSearchPresenter$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:HttpPageLoader.kt:HttpPageLoader$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ImageUtil.kt:ImageUtil$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:IntentExtensions.kt:npe: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:Kavita.kt:Kavita$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:KavitaApi.kt:KavitaApi$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Kitsu.kt:Kitsu$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Komga.kt:Komga$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:KomgaApi.kt:KomgaApi$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LibraryHeaderHolder.kt:LibraryHeaderHolder$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:LibrarySort.kt:LibrarySort.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LibraryUpdateJob.kt:LibraryUpdateJob$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LocalSource.kt:LocalSource$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LocalSource.kt:LocalSource$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:LocalSource.kt:LocalSource.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MainActivity.kt:MainActivity$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MainActivity.kt:MainActivity$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:MainActivity.kt:MainActivity$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:MangaBackupRestorer.kt:MangaBackupRestorer$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MangaCoverFetcher.kt:MangaCoverFetcher$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MangaDetailsController.kt:MangaDetailsController$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MangaDetailsPresenter.kt:MangaDetailsPresenter$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MangaExtensions.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MangaHeaderHolder.kt:MangaHeaderHolder$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MangaRepositoryImpl.kt:MangaRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MangaUpdates.kt:MangaUpdates$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MangaUpdatesApi.kt:MangaUpdatesApi$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MenuSheetItemView.kt:MenuSheetItemView$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MigrationListController.kt:MigrationListController$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MyAnimeList.kt:MyAnimeList$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MyAnimeListApi.kt:MyAnimeListApi$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:OkHttpExtensions.kt:&lt;no name provided>$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:OkioExtensions.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PackageInstallerInstaller.kt:PackageInstallerInstaller$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PagerPageHolder.kt:PagerPageHolder$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PagerPageHolder.kt:PagerPageHolder$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:PagerPageHolder.kt:PagerPageHolder$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ReaderActivity.kt:ReaderActivity$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ReaderViewModel.kt:ReaderViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ReaderViewModel.kt:ReaderViewModel$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:RollingUniFileLogWriter.kt:RollingUniFileLogWriter$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:RxCoroutineBridge.kt:e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:SavedSearchExtensions.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SettingsAdvancedLegacyController.kt:SettingsAdvancedLegacyController$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:SettingsAdvancedScreen.kt:SettingsAdvancedScreen$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:SettingsDataLegacyController.kt:SettingsDataLegacyController$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SettingsDataScreen.kt:SettingsDataScreen$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SettingsDataScreen.kt:SettingsDataScreen$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:SettingsSearchHelper.kt:SettingsSearchHelper$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:Shikimori.kt:Shikimori$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ShikimoriApi.kt:ShikimoriApi$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ShizukuInstaller.kt:ShizukuInstaller$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:StatsController.kt:StatsController$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:StatsDetailsChartLayout.kt:StatsDetailsChartLayout$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:StorageManager.kt:StorageManager$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Suwayomi.kt:Suwayomi$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ThemeUtil.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TrackLoginDialog.kt:TrackLoginDialog$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:TrackingBottomSheet.kt:TrackingBottomSheet$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:UncaughtExceptionInterceptor.kt:UncaughtExceptionInterceptor$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WebViewActivity.kt:WebViewActivity$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WebViewScreenModel.kt:WebViewScreenModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WebViewUtil.kt:WebViewUtil$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:WebtoonPageHolder.kt:WebtoonPageHolder$e: Throwable</ID>
+    <ID>TooGenericExceptionThrown:Anilist.kt:Anilist$throw Exception("$track not found on user library")</ID>
+    <ID>TooGenericExceptionThrown:AnilistApi.kt:AnilistApi$throw Exception("Could not find manga")</ID>
+    <ID>TooGenericExceptionThrown:AnilistInterceptor.kt:AnilistInterceptor$throw Exception("No authentication token")</ID>
+    <ID>TooGenericExceptionThrown:AnilistInterceptor.kt:AnilistInterceptor$throw Exception("Not authenticated with Anilist")</ID>
+    <ID>TooGenericExceptionThrown:AnilistInterceptor.kt:AnilistInterceptor$throw Exception("Token expired")</ID>
+    <ID>TooGenericExceptionThrown:AppDownloadInstallJob.kt:AppDownloadInstallJob$throw Exception("Unsuccessful response")</ID>
+    <ID>TooGenericExceptionThrown:Bangumi.kt:Bangumi$throw Exception("Could not find manga")</ID>
+    <ID>TooGenericExceptionThrown:BangumiInterceptor.kt:BangumiInterceptor$throw Exception("Not authenticated with Bangumi")</ID>
+    <ID>TooGenericExceptionThrown:ChapterLoader.kt:ChapterLoader$throw Exception(context.getString(MR.strings.no_pages_found))</ID>
+    <ID>TooGenericExceptionThrown:ChapterSourceSync.kt:throw Exception("No chapters found")</ID>
+    <ID>TooGenericExceptionThrown:DownloadManager.kt:DownloadManager$throw Exception(context.getString(MR.strings.no_pages_found))</ID>
+    <ID>TooGenericExceptionThrown:DownloadProvider.kt:DownloadProvider$throw Exception(context.getString(MR.strings.invalid_download_location))</ID>
+    <ID>TooGenericExceptionThrown:Downloader.kt:Downloader$throw Error(context.getString(MR.strings.download_notifier_split_page_not_found, page.number))</ID>
+    <ID>TooGenericExceptionThrown:Downloader.kt:Downloader$throw Exception("Failed to create CBZ file for downloaded chapter")</ID>
+    <ID>TooGenericExceptionThrown:Downloader.kt:Downloader$throw Exception(context.getString(MR.strings.no_pages_found))</ID>
+    <ID>TooGenericExceptionThrown:ExtensionLoader.kt:ExtensionLoader$throw Exception("Unknown source class type! ${obj.javaClass}")</ID>
+    <ID>TooGenericExceptionThrown:HttpSource.kt:HttpSource$throw RuntimeException(e)</ID>
+    <ID>TooGenericExceptionThrown:KitsuApi.kt:KitsuApi$throw Exception("Could not find manga")</ID>
+    <ID>TooGenericExceptionThrown:KitsuInterceptor.kt:KitsuInterceptor$throw Exception("Not authenticated with Kitsu")</ID>
+    <ID>TooGenericExceptionThrown:LocalSource.kt:LocalSource$throw Exception("${manga.url} is not a valid directory")</ID>
+    <ID>TooGenericExceptionThrown:LocalSource.kt:LocalSource$throw Exception("Unused")</ID>
+    <ID>TooGenericExceptionThrown:LocalSource.kt:LocalSource$throw Exception(context.getString(MR.strings.chapter_not_found))</ID>
+    <ID>TooGenericExceptionThrown:LocalSource.kt:LocalSource$throw Exception(context.getString(MR.strings.local_invalid_format))</ID>
+    <ID>TooGenericExceptionThrown:Locals.kt:throw RuntimeException("CompositionLocal is null")</ID>
+    <ID>TooGenericExceptionThrown:MangaDetailsPresenter.kt:MangaDetailsPresenter$throw Exception("Not an image")</ID>
+    <ID>TooGenericExceptionThrown:MangaDex.kt:MangaDex$throw Exception("Chapter not found")</ID>
+    <ID>TooGenericExceptionThrown:MangaDex.kt:MangaDex$throw Exception("HTTP error ${response.code}")</ID>
+    <ID>TooGenericExceptionThrown:MangaDex.kt:MangaDex$throw Exception("No manga associated with chapter")</ID>
+    <ID>TooGenericExceptionThrown:MangaDex.kt:MangaDex$throw Exception("Null Response")</ID>
+    <ID>TooGenericExceptionThrown:MangaPlus.kt:MangaPlus$throw Exception("HTTP error ${response.code}")</ID>
+    <ID>TooGenericExceptionThrown:MangaUpdates.kt:MangaUpdates$throw Throwable("Unable to login")</ID>
+    <ID>TooGenericExceptionThrown:ReaderViewModel.kt:ReaderViewModel$throw Exception("Not an image")</ID>
+    <ID>TooGenericExceptionThrown:SettingsAdvancedLegacyController.kt:SettingsAdvancedLegacyController$throw RuntimeException("Fell into the void")</ID>
+    <ID>TooGenericExceptionThrown:ShikimoriApi.kt:ShikimoriApi$throw Exception("Too manga manga in response")</ID>
+    <ID>TooGenericExceptionThrown:ShikimoriInterceptor.kt:ShikimoriInterceptor$throw Exception("Not authenticated with Shikimori")</ID>
+    <ID>TooGenericExceptionThrown:ShizukuInstaller.kt:ShizukuInstaller$throw RuntimeException("Failed to commit install session $sessionId")</ID>
+    <ID>TooGenericExceptionThrown:ShizukuInstaller.kt:ShizukuInstaller$throw RuntimeException("Failed to create install session")</ID>
+    <ID>TooGenericExceptionThrown:ShizukuInstaller.kt:ShizukuInstaller$throw RuntimeException("Failed to write APK to session $sessionId")</ID>
+    <ID>TooGenericExceptionThrown:TriStateItem.kt:TriStateItem$throw Exception("Unknown state")</ID>
+    <ID>TooGenericExceptionThrown:Version.kt:Version$throw RuntimeException("Version lists' size must be the same")</ID>
+    <ID>TopLevelPropertyNaming:Constants.kt:const val HalfAlpha = .5f</ID>
+    <ID>TopLevelPropertyNaming:Constants.kt:const val SecondaryItemAlpha = .78f</ID>
+    <ID>TopLevelPropertyNaming:DatabaseAdapter.kt:private const val listOfStringsSeparator = ", "</ID>
+    <ID>TopLevelPropertyNaming:LoadingButton.kt:private const val SpringStiffness = Spring.StiffnessMediumLow</ID>
+    <ID>UnnecessaryBackticks:BGMCollectionResponse.kt:BGMCollectionResponse$`private`</ID>
+    <ID>UtilityClassWithPublicConstructor:ChapterUtil.kt:ChapterUtil</ID>
+    <ID>UtilityClassWithPublicConstructor:HashCode.kt:HashCode</ID>
+    <ID>UtilityClassWithPublicConstructor:MigratingManga.kt:MigrationStatus</ID>
+    <ID>VariableNaming:Chapter.kt:Chapter$var date_fetch: Long</ID>
+    <ID>VariableNaming:Chapter.kt:Chapter$var last_page_read: Int</ID>
+    <ID>VariableNaming:Chapter.kt:Chapter$var manga_id: Long?</ID>
+    <ID>VariableNaming:Chapter.kt:Chapter$var pages_left: Int</ID>
+    <ID>VariableNaming:Chapter.kt:Chapter$var source_order: Int</ID>
+    <ID>VariableNaming:History.kt:History$/** * Chapter id of history object. */ var chapter_id: Long</ID>
+    <ID>VariableNaming:History.kt:History$/** * Last time chapter was read in time long format */ var last_read: Long</ID>
+    <ID>VariableNaming:History.kt:History$/** * Total time chapter was read */ var time_read: Long</ID>
+    <ID>VariableNaming:Manga.kt:Manga$var chapter_flags: Int</ID>
+    <ID>VariableNaming:Manga.kt:Manga$var cover_last_modified: Long</ID>
+    <ID>VariableNaming:Manga.kt:Manga$var date_added: Long</ID>
+    <ID>VariableNaming:Manga.kt:Manga$var hide_title: Boolean</ID>
+    <ID>VariableNaming:Manga.kt:Manga$var last_update: Long</ID>
+    <ID>VariableNaming:Manga.kt:Manga$var viewer_flags: Int</ID>
+    <ID>VariableNaming:MangaCategory.kt:MangaCategory$var category_id: Int = 0</ID>
+    <ID>VariableNaming:MangaCategory.kt:MangaCategory$var manga_id: Long = 0</ID>
+    <ID>VariableNaming:SChapter.kt:SChapter$var chapter_number: Float</ID>
+    <ID>VariableNaming:SChapter.kt:SChapter$var date_upload: Long</ID>
+    <ID>VariableNaming:SManga.kt:SManga$var thumbnail_url: String?</ID>
+    <ID>VariableNaming:SManga.kt:SManga$var update_strategy: UpdateStrategy</ID>
+    <ID>VariableNaming:Track.kt:Track$var finished_reading_date: Long</ID>
+    <ID>VariableNaming:Track.kt:Track$var last_chapter_read: Float</ID>
+    <ID>VariableNaming:Track.kt:Track$var library_id: Long?</ID>
+    <ID>VariableNaming:Track.kt:Track$var manga_id: Long</ID>
+    <ID>VariableNaming:Track.kt:Track$var media_id: Long</ID>
+    <ID>VariableNaming:Track.kt:Track$var started_reading_date: Long</ID>
+    <ID>VariableNaming:Track.kt:Track$var sync_id: Long</ID>
+    <ID>VariableNaming:Track.kt:Track$var total_chapters: Long</ID>
+    <ID>VariableNaming:Track.kt:Track$var tracking_url: String</ID>
+    <ID>VariableNaming:TrackSearch.kt:TrackSearch$var cover_url: String = ""</ID>
+    <ID>VariableNaming:TrackSearch.kt:TrackSearch$var publishing_status: String = ""</ID>
+    <ID>VariableNaming:TrackSearch.kt:TrackSearch$var publishing_type: String = ""</ID>
+    <ID>VariableNaming:TrackSearch.kt:TrackSearch$var start_date: String = ""</ID>
+    <ID>WildcardImport:DarwinPreference.kt:import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:DarwinPreferenceStore.kt:import eu.kanade.tachiyomi.core.preference.DarwinPreference.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

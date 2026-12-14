@@ -21,6 +21,10 @@ ij_kotlin_name_count_to_use_star_import = 2147483647
 ij_kotlin_name_count_to_use_star_import_for_members = 2147483647
 
 ktlint_code_style = intellij_idea
+# Only rules the codebase currently passes are enforced. Enable more one at a time,
+# then run ./gradlew formatKotlin and fix what is left.
+ktlint_standard = disabled
+ktlint_standard_no-unused-imports = enabled
 ktlint_function_naming_ignore_when_annotated_with = Composable
 ktlint_standard_class-signature = disabled
 ktlint_standard_discouraged-comment-location = disabled

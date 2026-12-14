@@ -1,0 +1,68 @@
+name: Lint
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    paths-ignore:
+      - '**.md'
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+jobs:
+  kotlin:
+    name: Kotlin (detekt, ktlint)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone repo
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Gradle
+        uses: null2264/actions/gradle-java-setup@240857a3fa6e2667311da86417c637d4f59e8d75
+        with:
+          java: 21
+          distro: temurin
+
+      - name: Copy CI gradle.properties
+        run: |
+          mkdir -p ~/.gradle
+          cp .github/runner-files/ci-gradle.properties ~/.gradle/gradle.properties
+
+      - name: Run detekt and ktlint
+        run: ./gradlew detekt lintKotlin --continue
+
+  rust:
+    name: Rust (clippy)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone repo
+        uses: actions/checkout@v7
+
+      - name: Setup Rust
+        run: |
+          rustup update stable
+          rustup component add clippy
+
+      - name: Run clippy
+        run: cargo clippy --workspace --all-targets --locked --manifest-path rust/Cargo.toml -- -D warnings
+
+  duplication:
+    name: Duplicate code (jscpd)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone repo
+        uses: actions/checkout@v7
+
+      - name: Run jscpd
+        run: npx --yes jscpd@5.4.3 --config .jscpd.json

@@ -1,7 +1,5 @@
 package eu.kanade.tachiyomi.ui.setting
 
-import android.view.MenuItem
-import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.bluelinelabs.conductor.Controller

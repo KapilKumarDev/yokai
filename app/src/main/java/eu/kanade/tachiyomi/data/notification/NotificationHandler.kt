@@ -8,7 +8,6 @@ import androidx.core.net.toFile
 import com.hippo.unifile.UniFile
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.util.storage.getUriCompat
-import java.io.File
 
 /**
  * Class that manages [PendingIntent] of activity's
