@@ -60,6 +60,7 @@ fun Call.asObservable(): Observable<Response> {
     }
 }
 
+@Suppress("DEPRECATION")
 @Deprecated("Use suspend APIs instead")
 fun Call.asObservableSuccess(): Observable<Response> {
     return asObservable().doOnNext { response ->
@@ -142,4 +143,3 @@ fun <T> Json.decodeFromJsonResponse(
         decodeFromBufferedSource(deserializer, it)
     }
 }
-
